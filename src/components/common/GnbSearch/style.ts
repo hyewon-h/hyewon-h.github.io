@@ -58,9 +58,7 @@ export const SearchField = styled.div`
     font-size: 12px;
     color: ${({ theme }) => theme.colors.gray500};
     background: ${({ theme }) => theme.colors.gray100};
-    border: none;
     border-radius: 50%;
-    cursor: pointer;
   }
 
   @media ${({ theme }) => theme.media.smMax} {
@@ -147,9 +145,6 @@ export const Dropdown = styled.div`
     .clear-all {
       font-size: 13px;
       color: ${({ theme }) => theme.colors.gray400};
-      background: none;
-      border: none;
-      cursor: pointer;
     }
   }
 
@@ -167,9 +162,6 @@ export const Dropdown = styled.div`
     button {
       font-size: 13px;
       color: ${({ theme }) => theme.colors.gray500};
-      background: none;
-      border: none;
-      cursor: pointer;
     }
   }
 
@@ -256,9 +248,6 @@ export const RecentList = styled.ul`
     text-align: left;
     font-size: 15px;
     color: ${({ theme }) => theme.colors.gray700};
-    background: none;
-    border: none;
-    cursor: pointer;
   }
 
   .del {
@@ -270,6 +259,7 @@ export const RecentList = styled.ul`
 
   @media ${({ theme }) => theme.media.smMax} {
     gap: ${mixin.pxToVw("12")};
+    margin-top: ${mixin.pxToVw("16")};
 
     li {
       gap: ${mixin.pxToVw("8")};
@@ -313,9 +303,6 @@ export const PopularList = styled.ol`
     ${mixin.flex({ align: "center" })};
     gap: 10px;
     width: 100%;
-    background: none;
-    border: none;
-    cursor: pointer;
   }
 
   .rank {
@@ -340,6 +327,7 @@ export const PopularList = styled.ol`
 
   @media ${({ theme }) => theme.media.smMax} {
     gap: ${mixin.pxToVw("12")};
+    margin-top: ${mixin.pxToVw("16")};
 
     li button {
       gap: ${mixin.pxToVw("10")};

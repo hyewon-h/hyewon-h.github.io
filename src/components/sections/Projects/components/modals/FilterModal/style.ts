@@ -14,6 +14,16 @@ export const FilterModal = styled.div`
   .tab-panel {
     padding: 16px 20px;
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    .tab-list button {
+      padding: ${mixin.pxToVw("10 12")};
+    }
+
+    .tab-panel {
+      padding: ${mixin.pxToVw("16 20")};
+    }
+  }
 `;
 
 // 필터 그룹 패널(탭 콘텐츠) 스크롤 영역
@@ -21,6 +31,10 @@ export const Panel = styled.div`
   min-height: 240px;
   max-height: 46vh;
   overflow-y: auto;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    min-height: ${mixin.pxToVw("240")};
+  }
 `;
 
 export const PanelTitle = styled.p`
@@ -35,12 +49,26 @@ export const PanelTitle = styled.p`
     font-weight: 400;
     color: ${({ theme }) => theme.colors.gray400};
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    margin-bottom: ${mixin.pxToVw("12")};
+    font-size: ${mixin.pxToVw("14")};
+
+    .sub {
+      margin-left: ${mixin.pxToVw("6")};
+      font-size: ${mixin.pxToVw("12")};
+    }
+  }
 `;
 
 // 체크박스 리스트
 export const CheckList = styled.ul`
   ${mixin.flex({ direction: "column" })};
   gap: 4px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("4")};
+  }
 `;
 
 export const CheckRow = styled.li`
@@ -50,6 +78,14 @@ export const CheckRow = styled.li`
   .cnt {
     font-size: 13px;
     color: ${({ theme }) => theme.colors.gray400};
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("8 4")};
+
+    .cnt {
+      font-size: ${mixin.pxToVw("13")};
+    }
   }
 `;
 
@@ -61,6 +97,7 @@ export const ColorGrid = styled.ul`
 
   @media ${({ theme }) => theme.media.smMax} {
     grid-template-columns: repeat(4, 1fr);
+    gap: ${mixin.pxToVw("12 8")};
   }
 `;
 
@@ -78,6 +115,18 @@ export const ColorItem = styled.li`
     font-size: 11px;
     color: ${({ theme }) => theme.colors.gray400};
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("6")};
+
+    .name {
+      font-size: ${mixin.pxToVw("12")};
+    }
+
+    .cnt {
+      font-size: ${mixin.pxToVw("11")};
+    }
+  }
 `;
 
 export const Swatch = styled.button<{ $hex: string; $active: boolean }>`
@@ -85,14 +134,13 @@ export const Swatch = styled.button<{ $hex: string; $active: boolean }>`
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  cursor: pointer;
   background: ${({ $hex }) => $hex};
   border: 1px solid ${({ theme }) => theme.colors.gray200};
   box-shadow: ${({ theme, $active }) =>
     $active ? `0 0 0 2px ${theme.colors.primary}` : "none"};
   transition: box-shadow 0.15s ease;
 
-  &::after {
+  &:after {
     content: "✓";
     position: absolute;
     inset: 0;
@@ -102,11 +150,24 @@ export const Swatch = styled.button<{ $hex: string; $active: boolean }>`
     opacity: ${({ $active }) => ($active ? 1 : 0)};
     transition: opacity 0.15s ease;
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    width: ${mixin.pxToVw("44")};
+    height: ${mixin.pxToVw("44")};
+
+    &:after {
+      font-size: ${mixin.pxToVw("16")};
+    }
+  }
 `;
 
 // 가격
 export const PriceBox = styled.div`
   padding: 8px 4px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("8 4")};
+  }
 `;
 
 export const PriceInputs = styled.div`
@@ -136,6 +197,22 @@ export const PriceInputs = styled.div`
   .between {
     color: ${({ theme }) => theme.colors.gray400};
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+    margin-bottom: ${mixin.pxToVw("20")};
+
+    .field {
+      input {
+        padding-right: ${mixin.pxToVw("28")};
+      }
+
+      .unit {
+        right: ${mixin.pxToVw("12")};
+        font-size: ${mixin.pxToVw("13")};
+      }
+    }
+  }
 `;
 
 // 선택된 필터 칩 바
@@ -146,6 +223,12 @@ export const ChipBar = styled.div`
   padding: 12px 20px;
   margin-top: 8px;
   border-top: 1px solid ${({ theme }) => theme.colors.gray100};
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+    padding: ${mixin.pxToVw("12 20")};
+    margin-top: ${mixin.pxToVw("8")};
+  }
 `;
 
 export const ResetBtn = styled.button`
@@ -154,9 +237,11 @@ export const ResetBtn = styled.button`
   flex-shrink: 0;
   font-size: 13px;
   color: ${({ theme }) => theme.colors.gray600};
-  background: none;
-  border: none;
-  cursor: pointer;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("4")};
+    font-size: ${mixin.pxToVw("13")};
+  }
 `;
 
 export const ChipList = styled.ul`
@@ -167,6 +252,11 @@ export const ChipList = styled.ul`
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("6")};
+    padding-bottom: ${mixin.pxToVw("2")};
   }
 `;
 
@@ -187,9 +277,20 @@ export const Chip = styled.li`
     height: 16px;
     font-size: 12px;
     color: ${({ theme }) => theme.colors.gray500};
-    background: none;
-    border: none;
-    cursor: pointer;
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("4")};
+    height: ${mixin.pxToVw("30")};
+    padding: 0 ${mixin.pxToVw("10")};
+    border-radius: ${mixin.pxToVw("15")};
+    font-size: ${mixin.pxToVw("13")};
+
+    button {
+      width: ${mixin.pxToVw("16")};
+      height: ${mixin.pxToVw("16")};
+      font-size: ${mixin.pxToVw("12")};
+    }
   }
 `;
 
@@ -199,6 +300,11 @@ export const Footer = styled.div`
   ${mixin.flex({ align: "center" })};
   gap: 8px;
   padding: 8px 20px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+    padding: ${mixin.pxToVw("8 20")};
+  }
 `;
 
 export const CancelBtn = styled.button`
@@ -208,8 +314,12 @@ export const CancelBtn = styled.button`
   font-size: 15px;
   color: ${({ theme }) => theme.colors.gray700};
   background: ${({ theme }) => theme.colors.gray100};
-  border: none;
-  cursor: pointer;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    min-width: ${mixin.pxToVw("96")};
+    height: ${mixin.pxToVw("52")};
+    font-size: ${mixin.pxToVw("15")};
+  }
 `;
 
 export const SubmitBtn = styled.button`
@@ -219,12 +329,15 @@ export const SubmitBtn = styled.button`
   font-weight: 500;
   color: #fff;
   background: ${({ theme }) => theme.colors.primary};
-  border: none;
-  cursor: pointer;
   transition: opacity 0.15s ease;
 
   &:hover {
     opacity: 0.92;
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    height: ${mixin.pxToVw("52")};
+    font-size: ${mixin.pxToVw("15")};
   }
 `;
 
@@ -233,4 +346,9 @@ export const EmptyMsg = styled.p`
   text-align: center;
   font-size: 14px;
   color: ${({ theme }) => theme.colors.gray400};
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("40 0")};
+    font-size: ${mixin.pxToVw("14")};
+  }
 `;

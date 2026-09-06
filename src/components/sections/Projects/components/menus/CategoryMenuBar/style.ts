@@ -25,9 +25,6 @@ export const CategoryMenuBar = styled.div`
     padding: 8px 4px;
     font-size: 15px;
     color: ${({ theme }) => theme.colors.gray500};
-    background: none;
-    border: none;
-    cursor: pointer;
     transition: color 0.15s ease;
 
     &.active {
@@ -57,11 +54,9 @@ export const CategoryMenuBar = styled.div`
     width: 40px;
     height: 40px;
     background: #fff;
-    border: none;
-    cursor: pointer;
     color: ${({ theme }) => theme.colors.gray700};
 
-    &::before {
+    &:before {
       content: "";
       position: absolute;
       top: 0;
@@ -91,6 +86,29 @@ export const CategoryMenuBar = styled.div`
     &.now-fold:not(.is-open) {
       .menu-core .swiper {
         padding-right: ${mixin.pxToVw("44")};
+      }
+    }
+
+    .menu-core .swiper-slide:not(:last-child) {
+      margin-right: ${mixin.pxToVw("8")};
+    }
+
+    .item {
+      padding: ${mixin.pxToVw("8 4")};
+      font-size: ${mixin.pxToVw("15")};
+    }
+
+    .menu-expanded {
+      gap: ${mixin.pxToVw("4 8")};
+      padding-right: ${mixin.pxToVw("40")};
+    }
+
+    .fold-btn {
+      width: ${mixin.pxToVw("40")};
+      height: ${mixin.pxToVw("40")};
+
+      &:before {
+        width: ${mixin.pxToVw("30")};
       }
     }
   }

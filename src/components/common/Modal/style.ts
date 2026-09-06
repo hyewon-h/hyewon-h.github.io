@@ -73,14 +73,13 @@ export const ModalContainer = styled.div<{
   $isClosing?: boolean;
 }>`
   background: #fff;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 95%;
   max-height: 95vh;
-  overflow: hidden;
+  // overflow: hidden;
   display: flex;
   flex-direction: column;
 
@@ -206,6 +205,38 @@ export const ModalTitle = styled.h2`
 
 export const CloseButton = styled.button`
   padding: 4px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("4")};
+  }
+`;
+
+export const FloatingCloseButton = styled.button`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  ${mixin.flex({ align: "center", justify: "center" })};
+  width: 32px;
+  height: 32px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    top: ${mixin.pxToVw("12")};
+    right: ${mixin.pxToVw("12")};
+    width: ${mixin.pxToVw("32")};
+    height: ${mixin.pxToVw("32")};
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    top: -40px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+
+    svg path {
+      stroke: #fff;
+    }
+  }
 `;
 
 export const ModalContent = styled.div<{

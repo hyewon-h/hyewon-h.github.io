@@ -99,7 +99,7 @@ export const SwiperPagination = styled.div<IProps>`
     margin-top: 16px;
     background: transparent;
 
-    &::before {
+    &:before {
       content: "";
       display: block;
       width: 100%;
@@ -133,7 +133,7 @@ export const SwiperPagination = styled.div<IProps>`
         margin-left: 12px;
       }
 
-      &::before {
+      &:before {
         content: "";
         display: block;
         width: 1px;

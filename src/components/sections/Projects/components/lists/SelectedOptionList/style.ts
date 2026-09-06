@@ -94,7 +94,6 @@ export const RemoveBtn = styled.button`
   right: 12px;
   ${mixin.flex({ align: "center", justify: "center" })};
   ${mixin.getSizeBox(20, 20)};
-  cursor: pointer;
 
   svg {
     width: 14px;

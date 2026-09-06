@@ -36,7 +36,7 @@ export const RadioCustom = styled.div`
   position: relative;
   transition: all 0.2s ease;
 
-  &::before {
+  &:before {
     content: "";
     position: absolute;
     top: 50%;
@@ -52,7 +52,7 @@ export const RadioCustom = styled.div`
   ${RadioInput}:checked + & {
     border-color: ${({ theme }) => theme.colors.primary};
 
-    &::before {
+    &:before {
       transform: translate(-50%, -50%) scale(1);
     }
   }
@@ -65,7 +65,7 @@ export const RadioCustom = styled.div`
     width: ${mixin.pxToVw("20")};
     height: ${mixin.pxToVw("20")};
 
-    &::before {
+    &:before {
       width: ${mixin.pxToVw("8")};
       height: ${mixin.pxToVw("8")};
     }
@@ -75,7 +75,7 @@ export const RadioCustom = styled.div`
     width: 23px;
     height: 23px;
 
-    &::before {
+    &:before {
       width: 9px;
       height: 9px;
     }

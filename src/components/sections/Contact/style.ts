@@ -63,6 +63,7 @@ export const ContactLink = styled.a`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
     padding: ${mixin.pxToVw("16")};
 
     svg {

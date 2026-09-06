@@ -68,6 +68,7 @@ export const Description = styled.p`
 
   @media ${({ theme }) => theme.media.smMax} {
     font-size: ${mixin.pxToVw("13")};
+    margin-top: ${mixin.pxToVw("8")};
   }
 
   @media ${({ theme }) => theme.media.pc} {

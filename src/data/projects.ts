@@ -14,7 +14,29 @@ export const projects: Project[] = [
       "이미지·영상 슬라이드를 함께 지원하는 메인 비주얼 배너입니다. 타이틀/설명 텍스트와 슬라이드를 조합해 랜딩 상단에 사용합니다.",
     tags: ["Swiper", "Video Slide"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "MainVisualBnrList",
+    codeSnippet: `function chkVideo(swiperInst) {
+  initVideo();
+  const activeSlide = swiperInst.slides[swiperInst.activeIndex];
+  activeSlideVideoRef.current =
+    activeSlide?.getElementsByTagName("video")[0] ?? null;
+
+  if (activeSlideVideoRef.current) {
+    // 영상 슬라이드는 오토플레이를 멈추고, 영상 재생 우선
+    swiperInst.autoplay.stop();
+    activeSlideVideoRef.current.play().catch(() => {});
+    activeSlideVideoRef.current.addEventListener("ended", endedVideo);
+  } else {
+    autoPlay(swiperInst);
+  }
+}
+
+// 영상이 끝나면 다음 슬라이드로 넘기고, 오토플레이 재개
+function endedVideo() {
+  swiper.slideNext(300);
+  autoPlay(swiper);
+  initVideo();
+}`,
     detail: {
       type: "mainVisual",
       title: "메인 비주얼 타이틀",
@@ -36,7 +58,24 @@ export const projects: Project[] = [
       "이미지·영상 카드를 가로로 넘겨보는 스와이퍼입니다. 데스크톱/모바일에서 노출 개수가 반응형으로 달라집니다.",
     tags: ["Swiper", "Responsive Slide"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "CardBannerSwiperType",
+    codeSnippet: `// 모바일: creative 효과로 카드가 겹쳐지듯 넘어가고, 5개 초과면 무한 루프
+const paramMo = {
+  autoplay: autoPlayEnabled ? { delay: 3000, disableOnInteraction: false } : false,
+  effect: "creative",
+  creativeEffect: {
+    prev: { translate: ["-117%", 0, 0], shadow: true },
+    next: { translate: [0, 0, -40], rotate: [0, 0, -7], shadow: true },
+  },
+  virtual: items.length > 5,
+};
+
+// 데스크톱: 폭에 맞춰 슬라이드 개수가 유동적으로 바뀌고, 마우스 오버 시 자동재생 정지
+const paramPc = {
+  autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
+  spaceBetween: 18,
+  slidesPerView: "auto",
+};`,
     detail: {
       type: "cardBanner",
       items: [
@@ -80,7 +119,20 @@ export const projects: Project[] = [
       "카테고리·컬러·가격(듀얼 레인지 슬라이더)·혜택·브랜드를 탭으로 묶은 필터 모달입니다. 선택 항목은 칩으로 노출되고 개별 삭제·전체 리셋, 실시간 결과 개수 계산을 지원합니다.",
     tags: ["Filter Modal", "Dual Range Slider"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "RangeSlider",
+    codeSnippet: `const toPercent = (v) => ((v - min) / (max - min)) * 100;
+
+// 최소값 thumb: 최대값보다 gap 이상 넘지 않도록 클램프
+const handleLow = (e) => {
+  const next = Math.min(Number(e.target.value), high - gap);
+  onChange([Math.max(min, next), high]);
+};
+
+// 최대값 thumb: 최소값보다 gap 이상 낮아지지 않도록 클램프
+const handleHigh = (e) => {
+  const next = Math.max(Number(e.target.value), low + gap);
+  onChange([low, Math.min(max, next)]);
+};`,
     detail: {
       type: "filterModal",
     },
@@ -92,7 +144,19 @@ export const projects: Project[] = [
       "배너 슬라이드 안에 상품 캐러셀이 중첩된 구조입니다. 배너가 전환되면 활성화된 슬라이드의 상품 스와이퍼만 자동재생되고, 상품을 넘기는 동안엔 부모 배너 스와이프가 잠깁니다.",
     tags: ["Swiper", "Nested Carousel"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "ShowcaseBannerList",
+    codeSnippet: `// 자식(상품 스와이퍼) 조작 중에는 부모 배너 스와이프 잠금
+const preventSwipe = (enable) => {
+  if (swiperRef.current) {
+    swiperRef.current.allowTouchMove = !enable;
+  }
+};
+
+// 배너가 전환되면 활성 인덱스를 갱신하고, 자식 스와이퍼를 초기 위치로 리셋
+const handleSlideChange = (swiper) => {
+  setActiveIndex(swiper.realIndex);
+  setShouldResetChild((prev) => prev + 1);
+};`,
     detail: {
       type: "showcaseBanner",
       banners: [
@@ -129,7 +193,20 @@ export const projects: Project[] = [
       "두 줄의 가로 스크롤 메뉴가 Swiper Controller로 연동되어 함께 움직입니다. 두 줄의 콘텐츠 길이 차이가 일정 이상이면 저항값을 낮춰 스크롤이 서로 밀리지 않게 보정합니다.",
     tags: ["Swiper", "Sync Scroll"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "QuickMenuBar",
+    codeSnippet: `// 두 줄의 콘텐츠 길이 차이가 100px 이상이면 저항값을 낮춰(0.02) 서로 밀리지 않게 보정
+const checkLengthDifference = () => {
+  const width1 = calculateTotalWidth(swiperItem1);
+  const width2 = calculateTotalWidth(swiperItem2);
+  setShouldDampen(Math.abs(width1 - width2) >= 100);
+};
+
+<Swiper
+  modules={[FreeMode, Controller]}
+  freeMode
+  controller={{ control: swiperItem2 }}
+  resistanceRatio={shouldDampen ? 0.02 : 0.1}
+/>`,
     detail: {
       type: "quickMenu",
       row1: [
@@ -158,7 +235,19 @@ export const projects: Project[] = [
       "찜 토글, 품절 태그, 할인율 자동 계산 뱃지를 갖춘 상품 카드에 별점(0.5 단위)과 수량 조절 스텝퍼를 더한 PDP형 인터랙션 모음입니다.",
     tags: ["Like Toggle", "Rating & Stepper"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "ProductItem",
+    codeSnippet: `const hasDiscount = !!originPrice && originPrice > price;
+const discountRate = hasDiscount
+  ? Math.round(((originPrice - price) / originPrice) * 100)
+  : 0;
+
+<button
+  className={classNameBind(["btn-like", liked ? "liked" : ""])}
+  aria-pressed={liked}
+  onClick={() => onToggleLike()}
+>
+  <IconHeart />
+</button>`,
     detail: {
       type: "productShowcase",
       items: [
@@ -195,7 +284,23 @@ export const projects: Project[] = [
       "아이템을 2줄로 나눠 배치하는 가로 스크롤 스냅 컴포넌트입니다. perView·gap·rowGap·offsetLR을 조절해 다양한 그리드 밀도를 만들 수 있습니다.",
     tags: ["Scroll Snap", "2-Row Grid"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "ItemsScrollBar",
+    codeSnippet: `// 아이템 배열을 줄 수(line)만큼 균등한 청크로 나눠, 각 줄을 가로 스크롤 그룹으로 묶음
+const chunkArray = (children, size) => {
+  const array = React.Children.toArray(children);
+  if (array.length <= size) return [array];
+
+  const remainder = array.length % size;
+  const chunked = [];
+  let start = 0;
+
+  for (let i = 0; i < size; i++) {
+    const end = start + Math.floor(array.length / size) + (i < remainder ? 1 : 0);
+    chunked.push(array.slice(start, end));
+    start = end;
+  }
+  return chunked;
+};`,
     detail: {
       type: "itemsScrollBar",
       items: Array.from({ length: 10 }, (_, i) => `Item ${i + 1}`),
@@ -205,10 +310,25 @@ export const projects: Project[] = [
     id: 8,
     title: "옵션 선택 커스텀 셀렉트",
     description:
-      "배송 예정일, 추가 금액, 품절 옵션의 재입고 알림 신청 버튼까지 옵션별 부가 정보를 노출하는 실전형 커스텀 셀렉트입니다.",
+      "배송 예정일, 추가 금액, 품절 옵션의 재입고 알림 신청 버튼까지 옵션별 부가 정보를 노출하는 커스텀 셀렉트입니다.",
     tags: ["Custom Select", "Restock Alert"],
     thumbnailUrl: THUMBNAIL_PLACEHOLDER,
-    period: "2026",
+    componentName: "CustomSelect",
+    codeSnippet: `// 바깥 클릭 시 옵션 목록 닫기
+useEffect(() => {
+  function handleClickOutside(e) {
+    if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+      setOpen(false);
+    }
+  }
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => document.removeEventListener("mousedown", handleClickOutside);
+}, []);
+
+const handleSelect = (opt) => {
+  onChange(opt.optionvalue ?? opt.value);
+  setOpen(false);
+};`,
     detail: {
       type: "customSelect",
       price: 39000,

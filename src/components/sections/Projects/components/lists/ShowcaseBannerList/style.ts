@@ -40,6 +40,12 @@ export const ShowcaseBannerList = styled.div`
 
       .swiper-pagination {
         bottom: ${mixin.pxToVw("6")};
+
+        .swiper-pagination-bullet {
+          width: ${mixin.pxToVw("6")};
+          height: ${mixin.pxToVw("6")};
+          margin: 0 ${mixin.pxToVw("3")};
+        }
       }
     }
   }

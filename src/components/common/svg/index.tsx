@@ -4,7 +4,6 @@ import { mixin } from "@/styles/index";
 import { ReactComponent as icon_menu } from "./icon/icon_menu.svg";
 import { ReactComponent as icon_arrow_left_01 } from "./icon/icon_arrow_left_01.svg";
 import { ReactComponent as icon_arrow_right_01 } from "./icon/icon_arrow_right_01.svg";
-import { ReactComponent as icon_arrow_right_02 } from "./icon/icon_arrow_right_02.svg";
 import { ReactComponent as icon_arrow_bottom_01 } from "./icon/icon_arrow_bottom_01.svg";
 import { ReactComponent as icon_play_03 } from "./icon/icon_play_03.svg";
 import { ReactComponent as icon_play_04 } from "./icon/icon_play_04.svg";
@@ -30,6 +29,9 @@ import { ReactComponent as icon_clock } from "./icon/icon_clock.svg";
 import { ReactComponent as icon_refresh } from "./icon/icon_refresh.svg";
 import { ReactComponent as icon_search } from "./icon/icon_search.svg";
 import { ReactComponent as icon_x } from "./icon/icon_x.svg";
+import { ReactComponent as icon_copy } from "./icon/icon_copy.svg";
+import { ReactComponent as icon_play } from "./icon/icon_play.svg";
+import { ReactComponent as icon_pause } from "./icon/icon_pause.svg";
 
 export const IconMenu = styled(icon_menu)`
   ${mixin.getSizeBox(20, 20)}
@@ -39,9 +41,6 @@ export const IconArrowLeft01 = styled(icon_arrow_left_01)`
 `;
 export const IconArrowRight01 = styled(icon_arrow_right_01)`
   ${mixin.getSizeBox(20, 20)}
-`;
-export const IconArrowRight02 = styled(icon_arrow_right_02)`
-  ${mixin.getSizeBox(8, 13)}
 `;
 export const IconArrowBottom01 = styled(icon_arrow_bottom_01)`
   ${mixin.getSizeBox(20, 20)}
@@ -116,5 +115,14 @@ export const IconSearch = styled(icon_search)`
   ${mixin.getSizeBox(20, 20)}
 `;
 export const IconX = styled(icon_x)`
+  ${mixin.getSizeBox(20, 20)}
+`;
+export const IconCopy = styled(icon_copy)`
+  ${mixin.getSizeBox(20, 20)}
+`;
+export const IconPlay = styled(icon_play)`
+  ${mixin.getSizeBox(20, 20)}
+`;
+export const IconPause = styled(icon_pause)`
   ${mixin.getSizeBox(20, 20)}
 `;

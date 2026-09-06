@@ -2,8 +2,7 @@ import styled from "styled-components";
 import { mixin } from "@/styles/index";
 
 export const ShowcaseProductItem = styled.div`
-  display: flex;
-  align-items: center;
+  ${mixin.flex({ align: "center" })};
   color: #fff;
   padding-top: 10px;
   padding-bottom: 10px;

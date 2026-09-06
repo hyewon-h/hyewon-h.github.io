@@ -5,6 +5,10 @@ export const NavList = styled.ul`
   ${mixin.flex({ align: "center" })};
   gap: 8px;
 
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+  }
+
   @media ${({ theme }) => theme.media.pc} {
     gap: 4px;
   }
@@ -26,6 +30,12 @@ export const NavLink = styled.a<{ $isActive: boolean }>`
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("8 12")};
+    font-size: ${mixin.pxToVw("15")};
+    border-radius: ${mixin.pxToVw("4")};
   }
 
   @media ${({ theme }) => theme.media.pc} {

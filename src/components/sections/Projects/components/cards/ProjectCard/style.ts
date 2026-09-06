@@ -54,8 +54,7 @@ export const ProjectTags = styled.div`
 
 export const ProjectTag = styled.span`
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
+  ${mixin.flex({ display: "inline-flex", align: "center" })};
   height: 22px;
   padding: 0 8px;
   background: ${({ theme }) => theme.colors.gray900};

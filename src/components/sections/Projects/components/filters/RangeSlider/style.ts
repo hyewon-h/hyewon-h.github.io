@@ -109,8 +109,7 @@ export const SliderArea = styled.div`
 `;
 
 export const Labels = styled.div`
-  display: flex;
-  justify-content: space-between;
+  ${mixin.flex({ justify: "space-between" })};
   margin-top: 10px;
   font-size: 13px;
   font-weight: 600;

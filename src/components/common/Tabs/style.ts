@@ -12,10 +12,7 @@ export const TabList = styled.div`
 
 export const TabButton = styled.button<{ $active: boolean }>`
   padding: 10px 20px;
-  background: none;
-  border: none;
   border-bottom: 1px solid transparent;
-  cursor: pointer;
   font-size: 14px;
   transition: border 0.2s;
 

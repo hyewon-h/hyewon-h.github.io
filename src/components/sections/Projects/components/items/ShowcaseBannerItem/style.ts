@@ -81,6 +81,8 @@ export const ShowcaseBannerItem = styled.div`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
+    margin: 0 ${mixin.pxToVw("20")};
+
     .title-mobile {
       .text {
         width: ${mixin.pxToVw("230")};

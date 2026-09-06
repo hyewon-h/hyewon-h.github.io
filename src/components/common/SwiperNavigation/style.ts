@@ -36,22 +36,19 @@ export const SwiperNavigation = styled.div<IProps>`
     }
 
     &.swiper-button-autoplay-control {
-      .play {
-        ${mixin.flex({})};
-
-        svg {
-          width: auto;
-          height: auto;
-          transform: none;
-        }
-      }
-
+      .play,
       .pause {
         ${mixin.flex({})};
 
-        .line {
-          display: inline-block;
-          background-color: #fff;
+        svg {
+          width: 14px;
+          height: 14px;
+          transform: none;
+        }
+
+        svg path,
+        svg rect {
+          stroke: #fff;
         }
       }
     }
@@ -91,6 +88,16 @@ export const SwiperNavigation = styled.div<IProps>`
         width: ${mixin.pxToVw("8")};
         height: ${mixin.pxToVw("13")};
       }
+
+      &.swiper-button-autoplay-control {
+        .play,
+        .pause {
+          svg {
+            width: ${mixin.pxToVw("14")};
+            height: ${mixin.pxToVw("14")};
+          }
+        }
+      }
     }
 
     .swiper-button-next {
@@ -113,6 +120,16 @@ export const SwiperNavigation = styled.div<IProps>`
       svg {
         width: 9px;
         height: 15px;
+      }
+
+      &.swiper-button-autoplay-control {
+        .play,
+        .pause {
+          svg {
+            width: 15px;
+            height: 15px;
+          }
+        }
       }
     }
 
@@ -159,20 +176,11 @@ export const SwiperNavigation = styled.div<IProps>`
           }
 
           &.swiper-button-autoplay-control {
-            .play {
-              svg {
-                width: 14px;
-                height: 14px;
-              }
-            }
-
+            .play,
             .pause {
-              width: 14px;
-              column-gap: 4px;
-
-              .line {
-                width: 2px;
-                height: 10px;
+              svg {
+                width: 12px;
+                height: 12px;
               }
             }
           }
@@ -195,6 +203,16 @@ export const SwiperNavigation = styled.div<IProps>`
 
             path {
               fill: #fff;
+            }
+          }
+
+          &.swiper-button-autoplay-control {
+            .play,
+            .pause {
+              svg {
+                width: 16px;
+                height: 16px;
+              }
             }
           }
         }
@@ -234,28 +252,19 @@ export const SwiperNavigation = styled.div<IProps>`
           svg {
             width: ${props.$size === "medium" ? "10px" : "8px"};
             height: ${props.$size === "medium" ? "16px" : "13px"};
-
-            path {
-              fill: #000;
-            }
           }
 
           &.swiper-button-autoplay-control {
-            .play {
-              svg {
-                width: 13px;
-                height: 14px;
-              }
-            }
-
+            .play,
             .pause {
-              width: 10.5px;
-              column-gap: 5.5px;
+              svg {
+                width: ${props.$size === "medium" ? "10px" : "8px"};
+                height: ${props.$size === "medium" ? "10px" : "8px"};
+              }
 
-              .line {
-                width: 2.5px;
-                height: 15px;
-                background-color: #000;
+              svg path,
+              svg rect {
+                stroke: #000;
               }
             }
           }
@@ -298,6 +307,16 @@ ${(props) => {
             svg {
               path {
                 fill: #fff;
+              }
+            }
+
+            &.swiper-button-autoplay-control {
+              .play,
+              .pause {
+                svg path,
+                svg rect {
+                  stroke: #fff;
+                }
               }
             }
 

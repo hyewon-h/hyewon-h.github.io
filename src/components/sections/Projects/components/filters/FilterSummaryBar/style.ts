@@ -45,8 +45,7 @@ export const FilterRow = styled.div`
 `;
 
 const chipStyle = css`
-  display: inline-flex;
-  align-items: center;
+  ${mixin.flex({ display: "inline-flex", align: "center" })};
   gap: 4px;
   min-height: 32px;
   padding: 0 12px;
@@ -76,6 +75,13 @@ export const FilterChip = styled.div`
     width: 14px;
     height: 14px;
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    svg {
+      width: ${mixin.pxToVw("14")};
+      height: ${mixin.pxToVw("14")};
+    }
+  }
 `;
 
 export const EmptyChip = styled.span`
@@ -93,10 +99,6 @@ export const ResetButton = styled.button`
   padding: 0 12px;
   color: ${({ theme }) => theme.colors.gray600};
   transition: background 0.2s ease;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.gray100};
-  }
 
   svg {
     width: 14px;

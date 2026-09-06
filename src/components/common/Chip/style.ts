@@ -2,8 +2,7 @@ import styled from "styled-components";
 import { mixin } from "@/styles/index";
 
 export const Chip = styled.span<{ $clickable: boolean }>`
-  ${mixin.flex({ align: "center" })};
-  display: inline-flex;
+  ${mixin.flex({ display: "inline-flex", align: "center" })};
   gap: 4px;
   flex-shrink: 0;
   height: 30px;
@@ -24,9 +23,6 @@ export const Chip = styled.span<{ $clickable: boolean }>`
     height: 16px;
     font-size: 12px;
     color: ${({ theme }) => theme.colors.gray500};
-    background: none;
-    border: none;
-    cursor: pointer;
   }
 
   @media ${({ theme }) => theme.media.smMax} {

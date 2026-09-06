@@ -18,6 +18,10 @@ export const HeaderWrapper = styled.header<{ $isScrolled: boolean }>`
     box-shadow 0.3s,
     backdrop-filter 0.3s;
 
+  @media ${({ theme }) => theme.media.smMax} {
+    height: ${mixin.pxToVw("50")};
+  }
+
   @media ${({ theme }) => theme.media.pc} {
     height: 70px;
   }
@@ -29,6 +33,10 @@ export const HeaderInner = styled.div`
   max-width: 1326px;
   margin: 0 auto;
   padding: 0 20px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("0 20")};
+  }
 
   @media ${({ theme }) => theme.media.pc} {
     padding: 0 40px;
@@ -42,6 +50,10 @@ export const Logo = styled.a`
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    font-size: ${mixin.pxToVw("20")};
   }
 
   @media ${({ theme }) => theme.media.pc} {
@@ -62,6 +74,12 @@ export const HamburgerButton = styled.button`
   gap: 5px;
   width: 20px;
   height: 40px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("5")};
+    width: ${mixin.pxToVw("20")};
+    height: ${mixin.pxToVw("40")};
+  }
 
   @media ${({ theme }) => theme.media.pc} {
     display: none;
@@ -86,6 +104,10 @@ export const MobileNav = styled.div<{ $isOpen: boolean }>`
   transform: translateX(${({ $isOpen }) => ($isOpen ? "0" : "100%")});
   transition: transform 0.3s ease;
 
+  @media ${({ theme }) => theme.media.smMax} {
+    width: ${mixin.pxToVw("260")};
+  }
+
   @media ${({ theme }) => theme.media.pc} {
     display: none;
   }
@@ -107,10 +129,28 @@ export const MobileNavInner = styled.div`
     padding: 12px 16px;
     width: 100%;
   }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("20")};
+
+    nav ul {
+      gap: ${mixin.pxToVw("4")};
+    }
+
+    nav ul a {
+      font-size: ${mixin.pxToVw("14")};
+      padding: ${mixin.pxToVw("12 16")};
+    }
+  }
 `;
 
 export const MobileNavClose = styled.button`
   align-self: flex-end;
   width: 36px;
   height: 36px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    width: ${mixin.pxToVw("36")};
+    height: ${mixin.pxToVw("36")};
+  }
 `;

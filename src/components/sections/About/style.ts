@@ -129,7 +129,7 @@ export const CareerDesc = styled.ul`
     padding-left: 9px;
     color: ${({ theme }) => theme.colors.gray600};
 
-    &::before {
+    &:before {
       display: block;
       content: "";
       width: 2px;
@@ -147,6 +147,13 @@ export const CareerDesc = styled.ul`
 
     li {
       font-size: ${mixin.pxToVw("13")};
+      padding-left: ${mixin.pxToVw("9")};
+
+      &:before {
+        width: ${mixin.pxToVw("2")};
+        height: ${mixin.pxToVw("2")};
+        top: ${mixin.pxToVw("9")};
+      }
     }
   }
 `;

@@ -36,16 +36,8 @@ export const ToastViewport = styled.div`
   }
 `;
 
-const typeColor = {
-  success: "success",
-  error: "error",
-  info: "info",
-  warning: "warning",
-} as const;
-
 export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
-  display: flex;
-  align-items: center;
+  ${mixin.flex({ align: "center" })};
   gap: 10px;
   padding: 10px 14px;
   border-radius: 4px;
@@ -63,17 +55,19 @@ export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
         `};
 
   .icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    ${mixin.flex({ align: "center", justify: "center" })};
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    border-radius: 50%;
-    font-size: 13px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.white};
-    background: ${({ $type, theme }) => theme.colors[typeColor[$type]]};
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    svg path {
+      stroke: currentColor;
+    }
   }
 
   .message {
@@ -83,18 +77,11 @@ export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
   }
 
   .close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    ${mixin.flex({ align: "center", justify: "center" })};
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    margin-left: 4px;
-    padding: 0;
-    border: none;
-    background: none;
     color: ${({ theme }) => theme.colors.gray400};
-    cursor: pointer;
 
     svg {
       width: 14px;
@@ -114,7 +101,11 @@ export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
     .icon {
       width: ${mixin.pxToVw("20")};
       height: ${mixin.pxToVw("20")};
-      font-size: ${mixin.pxToVw("13")};
+
+      svg {
+        width: ${mixin.pxToVw("12")};
+        height: ${mixin.pxToVw("12")};
+      }
     }
 
     .message {
@@ -124,37 +115,10 @@ export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
     .close {
       width: ${mixin.pxToVw("20")};
       height: ${mixin.pxToVw("20")};
-      margin-left: ${mixin.pxToVw("4")};
 
       svg {
         width: ${mixin.pxToVw("14")};
         height: ${mixin.pxToVw("14")};
-      }
-    }
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    gap: 12px;
-    padding: 14px 18px;
-
-    .icon {
-      width: 23px;
-      height: 23px;
-      font-size: 13px;
-    }
-
-    .message {
-      font-size: 14px;
-    }
-
-    .close {
-      width: 23px;
-      height: 23px;
-      margin-left: 5px;
-
-      svg {
-        width: 16px;
-        height: 16px;
       }
     }
   }

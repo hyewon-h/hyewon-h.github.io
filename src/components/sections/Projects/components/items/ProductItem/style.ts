@@ -58,14 +58,6 @@ export const Card = styled.div<{ $clickable: boolean }>`
     }
   }
 
-  @media ${({ theme }) => theme.media.pc} {
-    .area-badge {
-      top: 9px;
-      left: 9px;
-      gap: 5px;
-    }
-  }
-
   .badge.new {
     background: ${({ theme }) => theme.colors.primary};
   }
@@ -80,15 +72,9 @@ export const Card = styled.div<{ $clickable: boolean }>`
     top: 6px;
     right: 6px;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    ${mixin.flex({ align: "center", justify: "center" })};
     width: 32px;
     height: 32px;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
 
     svg {
       width: 22px;
@@ -130,11 +116,9 @@ export const Card = styled.div<{ $clickable: boolean }>`
   }
 
   .area-price {
-    display: flex;
-    align-items: baseline;
+    ${mixin.flex({ align: "baseline", wrap: "wrap" })};
     gap: 6px;
     margin-top: 6px;
-    flex-wrap: wrap;
   }
 
   .discount {
@@ -197,39 +181,6 @@ export const Card = styled.div<{ $clickable: boolean }>`
 
     .origin {
       font-size: ${mixin.pxToVw("12")};
-    }
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    .tag-soldout {
-      margin-top: 7px;
-    }
-
-    .area-info {
-      padding: 12px 2px 0;
-    }
-
-    .brand {
-      font-size: 14px;
-    }
-
-    .name {
-      margin-top: 3px;
-      font-size: 15px;
-    }
-
-    .area-price {
-      gap: 7px;
-      margin-top: 7px;
-    }
-
-    .discount,
-    .price {
-      font-size: 17px;
-    }
-
-    .origin {
-      font-size: 14px;
     }
   }
 `;

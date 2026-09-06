@@ -6,6 +6,10 @@ export const HeroSection = styled.section`
   min-height: 100vh;
   padding: 70px 20px 50px;
   background: ${({ theme }) => theme.colors.background};
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("70 20 50")};
+  }
 `;
 
 export const HeroInner = styled.div`
@@ -33,7 +37,7 @@ export const ProfileImg = styled.div`
 
   @media ${({ theme }) => theme.media.pc} {
     position: absolute;
-    top: 50px;
+    top: 100px;
     left: 0;
     right: 0;
     margin: 0 auto;
@@ -45,6 +49,10 @@ export const HeroContent = styled.div`
   ${mixin.flex({ direction: "column", align: "center" })};
   gap: 16px;
   text-align: center;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("16")};
+  }
 
   @media ${({ theme }) => theme.media.pc} {
     align-items: flex-start;
@@ -63,7 +71,7 @@ export const HeroName = styled.h1`
   }
 
   @media ${({ theme }) => theme.media.pc} {
-    font-size: 88px;
+    font-size: 70px;
   }
 `;
 
@@ -77,8 +85,7 @@ export const HeroTagline = styled.p`
   }
 
   @media ${({ theme }) => theme.media.pc} {
-    font-size: 18px;
-    line-height: 170%;
+    font-size: 16px;
   }
 `;
 
@@ -100,17 +107,28 @@ export const HeroDescription = styled.p`
 export const HeroCTA = styled.div`
   ${mixin.flex({ wrap: "wrap" })};
   gap: 8px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+  }
 `;
 
 const baseButton = css`
   ${mixin.flex({ display: "inline-flex", align: "center", justify: "center" })};
   min-width: 120px;
-  height: 38px;
+  height: 40px;
   padding: 0 28px;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   border-radius: 20px;
   transition: all 0.2s ease;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    min-width: ${mixin.pxToVw("120")};
+    height: ${mixin.pxToVw("40")};
+    padding: ${mixin.pxToVw("0 28")};
+    font-size: ${mixin.pxToVw("14")};
+  }
 `;
 
 export const CTAButton = styled.a`
@@ -140,9 +158,6 @@ export const CTAButtonOutline = styled.a`
 export const ScrollIndicator = styled.button`
   ${mixin.flex({ justify: "center" })};
   margin: 30px auto 0;
-  background: none;
-  border: none;
-  cursor: pointer;
 
   @media ${({ theme }) => theme.media.smMax} {
     margin-top: ${mixin.pxToVw("48")};

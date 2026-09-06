@@ -51,7 +51,7 @@ export const HistoryItem = styled.article`
     padding-bottom: 0;
   }
 
-  &::after {
+  &:after {
     content: "";
     position: absolute;
     top: 28px;
@@ -65,7 +65,7 @@ export const HistoryItem = styled.article`
     gap: ${mixin.pxToVw("12")};
     padding: 0 0 ${mixin.pxToVw("28")};
 
-    &::after {
+    &:after {
       top: ${mixin.pxToVw("28")};
       left: ${mixin.pxToVw("10")};
     }
@@ -76,7 +76,7 @@ export const HistoryItem = styled.article`
     gap: 24px;
     padding: 0 0 28px;
 
-    &::after {
+    &:after {
       top: 12px;
       left: 180px;
     }
@@ -88,7 +88,7 @@ export const HistoryAside = styled.div`
   padding-left: 28px;
   padding-top: 0;
 
-  &::after {
+  &:after {
     content: "";
     position: absolute;
     top: 10px;
@@ -103,7 +103,7 @@ export const HistoryAside = styled.div`
   @media ${({ theme }) => theme.media.smMax} {
     padding-left: ${mixin.pxToVw("28")};
 
-    &::after {
+    &:after {
       top: ${mixin.pxToVw("10")};
       left: ${mixin.pxToVw("8")};
       width: ${mixin.pxToVw("5")};
@@ -115,7 +115,7 @@ export const HistoryAside = styled.div`
     padding-left: 0;
     padding-top: 4px;
 
-    &::after {
+    &:after {
       top: 12px;
       right: -28px;
       left: auto;
@@ -204,6 +204,7 @@ export const SiteLink = styled.a`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("2")};
     font-size: ${mixin.pxToVw("13")};
 
     svg {
@@ -287,7 +288,7 @@ export const BulletList = styled.ul`
     line-height: 165%;
     color: ${({ theme }) => theme.colors.gray600};
 
-    &::before {
+    &:before {
       content: "·";
       position: absolute;
       top: 0;
@@ -303,6 +304,10 @@ export const BulletList = styled.ul`
     li {
       padding-left: ${mixin.pxToVw("14")};
       font-size: ${mixin.pxToVw("13")};
+
+      &:before {
+        left: ${mixin.pxToVw("4")};
+      }
     }
   }
 

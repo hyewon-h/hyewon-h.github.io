@@ -109,15 +109,21 @@ const Modal = ({
         className={className}
         onAnimationEnd={handleAnimationEnd}
       >
-        {(title || !hideCloseButton) && (
+        {title ? (
           <S.ModalHeader>
-            {title && <S.ModalTitle>{title}</S.ModalTitle>}
+            <S.ModalTitle>{title}</S.ModalTitle>
             {!hideCloseButton && (
               <S.CloseButton onClick={onClose} aria-label="모달 닫기">
                 <IconX />
               </S.CloseButton>
             )}
           </S.ModalHeader>
+        ) : (
+          !hideCloseButton && (
+            <S.FloatingCloseButton onClick={onClose} aria-label="모달 닫기">
+              <IconX />
+            </S.FloatingCloseButton>
+          )
         )}
         <S.ModalContent
           $noPadding={noPadding}

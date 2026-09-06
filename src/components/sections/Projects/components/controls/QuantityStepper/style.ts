@@ -13,10 +13,7 @@ export const Stepper = styled.div<{ $disabled: boolean }>`
     ${mixin.flex({ align: "center", justify: "center" })};
     width: 28px;
     height: 100%;
-    padding: 0;
-    border: none;
     background: ${({ theme }) => theme.colors.white};
-    cursor: pointer;
     transition: background 0.15s ease;
 
     svg {
@@ -49,9 +46,8 @@ export const Stepper = styled.div<{ $disabled: boolean }>`
     border-left: 1px solid ${({ theme }) => theme.colors.gray200};
     border-right: 1px solid ${({ theme }) => theme.colors.gray200};
     text-align: center;
+    font-weight: 500;
     font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
     color: ${({ theme }) => theme.colors.gray900};
     background: ${({ theme }) => theme.colors.white};
 

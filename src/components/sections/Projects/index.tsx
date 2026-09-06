@@ -26,6 +26,10 @@ import ShowcaseProductItem from "@/components/sections/Projects/components/items
 import ProductItem from "@/components/sections/Projects/components/items/ProductItem";
 import ProjectCard from "@/components/sections/Projects/components/cards/ProjectCard";
 import FilterModal from "@/components/sections/Projects/components/modals/FilterModal";
+import {
+  ArchiveModalHead,
+  ViewCodeSection,
+} from "@/components/sections/Projects/components/misc/ArchiveModalMeta";
 import QuickMenuBar from "@/components/sections/Projects/components/menus/QuickMenuBar";
 import QuickMenuBtn from "@/components/sections/Projects/components/buttons/QuickMenuBtn";
 import Rating from "@/components/sections/Projects/components/controls/Rating";
@@ -139,6 +143,7 @@ const CustomSelectDemo = ({
   price?: number;
 }) => {
   const [value, setValue] = useState("");
+  const [staticValue, setStaticValue] = useState("");
   const [selectedItems, setSelectedItems] = useState<SelectedOptionItem[]>([]);
 
   // 옵션 선택: 이미 담긴 옵션이면 수량 +1, 아니면 새로 추가하고 셀렉트는 초기화
@@ -189,6 +194,24 @@ const CustomSelectDemo = ({
         onRemove={handleRemove}
         maxQuantity={10}
       />
+
+      <S.CustomSelectStaticDemo>
+        <S.CustomSelectStaticLabel>
+          옵션 리스트 위치: static (className=&quot;static&quot;)
+        </S.CustomSelectStaticLabel>
+        <S.CustomSelectStaticDesc>
+          옵션 리스트가 문서 흐름에 들어가서, 펼치면 뒤에 오는 엘리먼트가
+          아래로 밀립니다.
+        </S.CustomSelectStaticDesc>
+        <CustomSelect
+          className="static"
+          options={options}
+          value={staticValue}
+          onChange={setStaticValue}
+          placeholder="옵션 선택"
+        />
+        <S.CustomSelectNextElement>다음 엘리먼트</S.CustomSelectNextElement>
+      </S.CustomSelectStaticDemo>
     </S.CustomSelectDemoWrap>
   );
 };
@@ -254,10 +277,15 @@ const Projects = () => {
         <Modal
           isOpen
           onClose={closeProject}
-          title={openProject.title}
           size={isDesktop ? "large" : "fullscreen"}
           contentMinHeight={400}
         >
+          <ArchiveModalHead
+            name={openProject.componentName}
+            description={openProject.description}
+            tags={openProject.tags}
+          />
+
           {openProject.detail.type === "mainVisual" && (
             <MainVisualBnrList
               {...(openProject.detail.title !== undefined && {
@@ -365,6 +393,8 @@ const Projects = () => {
               })}
             />
           )}
+
+          <ViewCodeSection code={openProject.codeSnippet} />
         </Modal>
       )}
     </S.ProjectsSection>

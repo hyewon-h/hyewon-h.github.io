@@ -54,10 +54,6 @@ export const Rating = styled.div<{ $size: number; $gap: number }>`
 
     .hit {
       height: 100%;
-      padding: 0;
-      border: none;
-      background: none;
-      cursor: pointer;
     }
 
     .hit.half {

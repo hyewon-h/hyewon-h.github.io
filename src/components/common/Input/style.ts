@@ -9,25 +9,22 @@ interface IProps {
 export const InputWrapper = styled.div`
   ${mixin.flex({ direction: "column" })};
   gap: 4px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("4")};
+  }
 `;
 
 export const InputInner = styled.div`
   position: relative;
-  display: flex;
-  align-items: center;
+  ${mixin.flex({ align: "center" })};
   width: 100%;
 `;
 
 export const ClearButton = styled.button`
   position: absolute;
   right: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
+  ${mixin.flex({ align: "center", justify: "center" })};
   color: ${({ theme }) => theme.colors.gray400};
 
   &:hover {
@@ -50,7 +47,6 @@ export const InputField = styled.input<IProps>`
   border: 1px solid
     ${({ $error, theme }) => ($error ? "#ff4757" : theme.colors.gray300)};
   font-size: 16px;
-  font-family: inherit;
   background: #fff;
   transition: all 0.2s ease;
 
