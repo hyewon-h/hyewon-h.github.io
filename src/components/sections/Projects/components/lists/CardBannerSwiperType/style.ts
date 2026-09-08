@@ -138,6 +138,8 @@ export const CardBannerSwiperType = styled.div`
   }
 
   @media ${({ theme }) => theme.media.pc} {
+    min-width: 1326px;
+
     .swiper {
       padding: 0;
       max-width: 2221px;

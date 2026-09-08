@@ -26,16 +26,19 @@ export const SwiperNavigation = styled.div<IProps>`
     transition: all 0.2s;
 
     svg {
-      width: 8px;
-      height: 13px;
+      width: 20px;
+      height: 20px;
       transform: translateX(1px);
 
       path {
-        fill: #fff;
+        stroke: #fff;
       }
     }
 
     &.swiper-button-autoplay-control {
+      left: 50%;
+      transform: translate(-50%, -50%);
+
       .play,
       .pause {
         ${mixin.flex({})};
@@ -85,8 +88,8 @@ export const SwiperNavigation = styled.div<IProps>`
       border-radius: ${mixin.pxToVw("4")};
 
       svg {
-        width: ${mixin.pxToVw("8")};
-        height: ${mixin.pxToVw("13")};
+        width: ${mixin.pxToVw("20")};
+        height: ${mixin.pxToVw("20")};
       }
 
       &.swiper-button-autoplay-control {
@@ -116,11 +119,6 @@ export const SwiperNavigation = styled.div<IProps>`
       width: 41px;
       height: 41px;
       border-radius: 4px;
-
-      svg {
-        width: 9px;
-        height: 15px;
-      }
 
       &.swiper-button-autoplay-control {
         .play,
@@ -167,11 +165,11 @@ export const SwiperNavigation = styled.div<IProps>`
           border-radius: 4px;
 
           svg {
-            width: 7px;
-            height: 12px;
+            width: 20px;
+            height: 20px;
 
             path {
-              fill: #fff;
+              stroke: #fff;
             }
           }
 
@@ -198,12 +196,9 @@ export const SwiperNavigation = styled.div<IProps>`
           border-radius: 4px;
 
           svg {
-            width: 9px;
-            height: 14px;
-
-            path {
-              fill: #fff;
-            }
+            width: 20px;
+            height: 20px;
+            stroke: #fff;
           }
 
           &.swiper-button-autoplay-control {
@@ -245,13 +240,15 @@ export const SwiperNavigation = styled.div<IProps>`
         .swiper-button-prev {
           width: ${props.$size === "medium" ? "18px" : "14px"};
           height: ${props.$size === "medium" ? "18px" : "14px"};
-          border-radius: 0;
           background: transparent !important;
-          backdrop-filter: none;
 
           svg {
-            width: ${props.$size === "medium" ? "10px" : "8px"};
-            height: ${props.$size === "medium" ? "16px" : "13px"};
+            width: 20px;
+            height: 20px;
+
+            path {
+              stroke: #000;
+            }
           }
 
           &.swiper-button-autoplay-control {
@@ -274,7 +271,7 @@ export const SwiperNavigation = styled.div<IProps>`
 
             svg {
               path {
-                fill: #ccc;
+                stroke: #ccc;
               }
             }
           }
@@ -306,7 +303,7 @@ ${(props) => {
           .swiper-button-prev {
             svg {
               path {
-                fill: #fff;
+                stroke: #fff;
               }
             }
 
@@ -323,7 +320,7 @@ ${(props) => {
             &.swiper-button-disabled {
               svg {
                 path {
-                  fill: #777;
+                  stroke: #777;
                 }
               }
             }

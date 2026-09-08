@@ -314,23 +314,29 @@ const Projects = () => {
           )}
 
           {openProject.detail.type === "cardBanner" && (
-            <CardBannerSwiperType
-              isDesktop={isDesktop}
-              items={openProject.detail.items.map((item, index) => (
-                <CardTypeBannerItem
-                  key={index}
-                  type="card"
-                  {...(item.imgSrc !== undefined && { imgSrc: item.imgSrc })}
-                  {...(item.videoSrc !== undefined && {
-                    videoSrc: item.videoSrc,
-                  })}
-                  {...(item.title1 !== undefined && { title1: item.title1 })}
-                  {...(item.subTitle !== undefined && {
-                    subTitle: item.subTitle,
-                  })}
-                />
-              ))}
-            />
+            <S.ArchiveHorizontalScrollWrap>
+              <CardBannerSwiperType
+                isDesktop={isDesktop}
+                items={openProject.detail.items.map((item, index) => (
+                  <CardTypeBannerItem
+                    key={index}
+                    type="card"
+                    {...(item.imgSrc !== undefined && {
+                      imgSrc: item.imgSrc,
+                    })}
+                    {...(item.videoSrc !== undefined && {
+                      videoSrc: item.videoSrc,
+                    })}
+                    {...(item.title1 !== undefined && {
+                      title1: item.title1,
+                    })}
+                    {...(item.subTitle !== undefined && {
+                      subTitle: item.subTitle,
+                    })}
+                  />
+                ))}
+              />
+            </S.ArchiveHorizontalScrollWrap>
           )}
 
           {openProject.detail.type === "showcaseBanner" && (

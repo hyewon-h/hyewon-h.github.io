@@ -55,9 +55,6 @@ const SwiperNavigation = ({
       <div className="swiper-button-prev" aria-label="이전 슬라이드 보기">
         <IconArrowRight01 />
       </div>
-      <div className="swiper-button-next" aria-label="다음 슬라이드 보기">
-        <IconArrowRight01 />
-      </div>
       {onClickAutoplayControlBtn && (
         <Button
           className={`swiper-button-autoplay-control ${
@@ -76,6 +73,9 @@ const SwiperNavigation = ({
           )}
         </Button>
       )}
+      <div className="swiper-button-next" aria-label="다음 슬라이드 보기">
+        <IconArrowRight01 />
+      </div>
     </S.SwiperNavigation>
   );
 };

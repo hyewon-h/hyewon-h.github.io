@@ -732,7 +732,14 @@ const TestPage = () => {
       </TestSection>
       <TestSection>
         <h2>Tag</h2>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
           <Tag>React</Tag>
           <Tag>TypeScript</Tag>
           <Tag>styled-components</Tag>
@@ -1002,22 +1009,24 @@ const TestPage = () => {
 
       <TestSection>
         <h2>CardBannerSwiperType</h2>
-        <CardBannerSwiperType
-          items={mainBannerData.slide.map((item, index) => (
-            <CardTypeBannerItem
-              key={index}
-              type="card"
-              {...(item.imgSrc !== undefined && { imgSrc: item.imgSrc })}
-              {...(item.videoSrc !== undefined && {
-                videoSrc: item.videoSrc,
-              })}
-              title1={`카드 타이틀 ${index + 1}`}
-              subTitle={`서브 타이틀 ${index + 1}`}
-              onClick={() => alert(`카드 ${index + 1} 클릭`)}
-            />
-          ))}
-          isDesktop={isDesktop}
-        />
+        <HorizontalScrollWrap>
+          <CardBannerSwiperType
+            items={mainBannerData.slide.map((item, index) => (
+              <CardTypeBannerItem
+                key={index}
+                type="card"
+                {...(item.imgSrc !== undefined && { imgSrc: item.imgSrc })}
+                {...(item.videoSrc !== undefined && {
+                  videoSrc: item.videoSrc,
+                })}
+                title1={`카드 타이틀 ${index + 1}`}
+                subTitle={`서브 타이틀 ${index + 1}`}
+                onClick={() => alert(`카드 ${index + 1} 클릭`)}
+              />
+            ))}
+            isDesktop={isDesktop}
+          />
+        </HorizontalScrollWrap>
       </TestSection>
 
       <TestSection>
@@ -1139,6 +1148,12 @@ const TestSection = styled.section`
       background: #f5f6f8;
     }
   }
+`;
+
+// CardBannerSwiperType처럼 PC에서 1326px 폭을 요구하는 컴포넌트를
+// 그보다 좁은 데모 영역에 넣을 때 잘리지 않고 가로 스크롤되게 함
+const HorizontalScrollWrap = styled.div`
+  overflow-x: auto;
 `;
 
 const DemoItem = styled.div`

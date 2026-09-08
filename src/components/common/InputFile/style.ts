@@ -20,14 +20,6 @@ export const Layout = styled.div`
     height: ${mixin.pxToVw("40")};
     padding: ${mixin.pxToVw("0 20")};
   }
-
-  @media ${({ theme }) => theme.media.pc} {
-    height: 56px;
-
-    .text {
-      font-size: 17px;
-    }
-  }
 `;
 
 export const InputFile = styled.input`

@@ -68,6 +68,10 @@ export const TabButton = styled.button<{ $isActive: boolean }>`
   }
 `;
 
+export const ArchiveHorizontalScrollWrap = styled.div`
+  overflow-x: auto;
+`;
+
 // Portfolio grid
 export const PortfolioGrid = styled.div`
   display: grid;

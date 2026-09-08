@@ -34,7 +34,6 @@ export const SwiperPagination = styled.div<IProps>`
     text-align: center;
     font-weight: 500;
     line-height: 130%;
-    margin-top: 48px;
   }
 
   &.swiper-pagination-fraction02Small {
@@ -124,6 +123,18 @@ export const SwiperPagination = styled.div<IProps>`
       bottom: 0;
       right: 38px;
       width: auto;
+      display: flex;
+      align-items: center;
+
+      .swiper-button-prev,
+      .swiper-button-autoplay-control,
+      .swiper-button-next {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+      }
 
       .swiper-button-prev {
         margin-right: 12px;
@@ -133,17 +144,17 @@ export const SwiperPagination = styled.div<IProps>`
         margin-left: 12px;
       }
 
-      &:before {
-        content: "";
-        display: block;
-        width: 1px;
-        height: 10px;
-        background-color: #e2e2e2;
-        position: absolute;
-        left: 30px;
-        top: 50%;
-        transform: translateY(-50%);
-      }
+      // &:before {
+      //   content: "";
+      //   display: block;
+      //   width: 1px;
+      //   height: 10px;
+      //   background-color: #e2e2e2;
+      //   position: absolute;
+      //   left: 30px;
+      //   top: 50%;
+      //   transform: translateY(-50%);
+      // }
     }
   }
 

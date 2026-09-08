@@ -62,21 +62,21 @@ export const ShowcaseBannerList = styled.div`
     .swiper-navigation-bottom01 {
       .swiper-button-prev,
       .swiper-button-next {
-        svg path {
-          fill: #000;
+        svg {
+          stroke: #000;
         }
       }
 
       .swiper-button-disabled {
-        svg path {
-          fill: #ccc;
+        svg {
+          stroke: #ccc;
         }
       }
     }
 
     .swiper-button-disabled {
-      path {
-        fill: #ccc;
+      svg {
+        stroke: #ccc;
       }
     }
 
