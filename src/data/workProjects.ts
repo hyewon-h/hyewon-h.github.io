@@ -27,6 +27,7 @@ export const workProjects: WorkProject[] = [
       "CSS 애니메이션",
       "해시태그 에디터",
     ],
+    siteUrl: "https://display.wconcept.co.kr/rn/women",
   },
   {
     id: 2,
@@ -45,6 +46,7 @@ export const workProjects: WorkProject[] = [
       "반복 작업 자동화로 기획전 제작 시간 단축",
     ],
     tags: ["React", "TypeScript", "Styled-components", "컴포넌트 설계"],
+    siteUrl: "https://display.wconcept.co.kr/rn/promotion/80",
   },
   {
     id: 3,

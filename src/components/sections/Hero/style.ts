@@ -13,7 +13,7 @@ export const HeroSection = styled.section`
 `;
 
 export const HeroInner = styled.div`
-  ${mixin.flex({ direction: "column" })};
+  ${mixin.flex({ direction: "column", align: "center" })};
   width: 100%;
   max-width: 1326px;
   margin: 0 auto;

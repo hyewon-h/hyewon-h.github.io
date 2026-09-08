@@ -189,32 +189,59 @@ export const Title = styled.h4`
 
 export const SiteLink = styled.a`
   ${mixin.flex({ align: "center" })};
-  gap: 2px;
-  font-size: 13px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.primary};
+  gap: 4px;
+  padding: 5px 10px 5px 12px;
+  border: 1px solid ${({ theme }) => theme.colors.gray200};
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: ${({ theme }) => theme.colors.gray600};
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
 
   svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    transition: transform 0.2s;
   }
 
   &:hover {
-    text-decoration: underline;
+    border-color: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => theme.colors.primary}0d;
+
+    svg {
+      animation: siteLinkArrowNudge 0.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes siteLinkArrowNudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(3px);
+    }
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    gap: ${mixin.pxToVw("2")};
-    font-size: ${mixin.pxToVw("13")};
+    gap: ${mixin.pxToVw("4")};
+    padding: ${mixin.pxToVw("5 10 5 12")};
+    font-size: ${mixin.pxToVw("12")};
 
     svg {
-      width: ${mixin.pxToVw("14")};
-      height: ${mixin.pxToVw("14")};
+      width: ${mixin.pxToVw("13")};
+      height: ${mixin.pxToVw("13")};
     }
   }
 
   @media ${({ theme }) => theme.media.pc} {
-    font-size: 13px;
+    font-size: 12px;
   }
 `;
 

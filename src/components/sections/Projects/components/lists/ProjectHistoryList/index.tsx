@@ -43,7 +43,7 @@ const ProjectHistoryList = ({ items, categories }: IProps) => {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        바로가기
+                        Visit Site
                         <IconMoveRight />
                       </S.SiteLink>
                     )}
