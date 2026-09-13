@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <!-- full-bleed banner image -->
+  <rect width="1200" height="1600" fill="#D1D5DB" />
+
+  <!-- title overlay (centered on the banner) -->
+  <rect x="390" y="580" width="420" height="34" rx="17" fill="#FFFFFF" />
+  <rect x="460" y="626" width="280" height="26" rx="13" fill="#FFFFFF" opacity="0.85" />
+
+  <!-- nested product row (only ~1.05 items fit per view, so the next one just peeks at the edge) -->
+  <rect x="30" y="1420" width="130" height="150" fill="#E5E7EB" />
+  <rect x="180" y="1446" width="140" height="20" rx="10" fill="#FFFFFF" />
+  <rect x="180" y="1478" width="100" height="16" rx="8" fill="#FFFFFF" opacity="0.7" />
+
+  <line x1="1150" y1="1420" x2="1150" y2="1570" stroke="#FFFFFF" stroke-width="3" opacity="0.35" />
+  <rect x="1170" y="1420" width="110" height="150" fill="#E5E7EB" />
+</svg>

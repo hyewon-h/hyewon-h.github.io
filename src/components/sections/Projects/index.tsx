@@ -51,6 +51,7 @@ const WORK_CATEGORIES: WorkProjectCategory[] = [
 const MOBILE_ONLY_COMPONENTS = new Set([
   "CardBannerSwiperType",
   "ShowcaseBannerList",
+  "ItemsScrollBar",
 ]);
 
 type ProjectTab = "portfolio" | "work";

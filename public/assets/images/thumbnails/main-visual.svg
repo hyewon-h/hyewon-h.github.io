@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- far slides (peeking): gray100 -->
+  <rect x="380" y="250" width="90" height="400" rx="14" fill="#F3F4F6" />
+  <rect x="1130" y="250" width="90" height="400" rx="14" fill="#F3F4F6" />
+
+  <!-- near slides (peeking): gray200 -->
+  <rect x="460" y="210" width="100" height="480" rx="16" fill="#E5E7EB" />
+  <rect x="1040" y="210" width="100" height="480" rx="16" fill="#E5E7EB" />
+
+  <!-- main card shadow -->
+  <rect x="532" y="186" width="560" height="560" rx="28" fill="#000000" opacity="0.05" />
+
+  <!-- main card: white, border gray200 -->
+  <rect x="520" y="170" width="560" height="560" rx="28" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+
+  <!-- video area: gray200 -->
+  <rect x="560" y="210" width="480" height="300" rx="16" fill="#E5E7EB" />
+
+  <!-- play button: white / border gray300 / icon gray700 -->
+  <circle cx="800" cy="360" r="56" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <path d="M788 336 L826 360 L788 384 Z" fill="#374151" />
+
+  <!-- text placeholder bars: gray300 / gray200 -->
+  <rect x="560" y="548" width="320" height="22" rx="11" fill="#D1D5DB" />
+  <rect x="560" y="584" width="220" height="18" rx="9" fill="#E5E7EB" />
+
+  <!-- accent dot: primary -->
+  <circle cx="1080" cy="210" r="34" fill="#B32576" />
+
+  <!-- pagination dots: gray300, active primary -->
+  <circle cx="720" cy="810" r="7" fill="#D1D5DB" />
+  <circle cx="760" cy="810" r="7" fill="#B32576" />
+  <circle cx="800" cy="810" r="7" fill="#D1D5DB" />
+  <circle cx="840" cy="810" r="7" fill="#D1D5DB" />
+  <circle cx="880" cy="810" r="7" fill="#D1D5DB" />
+</svg>

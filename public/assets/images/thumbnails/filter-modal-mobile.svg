@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <!-- page peeking behind the fullscreen sheet -->
+  <rect width="1200" height="1600" fill="#F9FAFB" />
+
+  <!-- fullscreen sheet (mobile: no left drawer, covers the whole screen) -->
+  <path d="M28,40 H1172 A28,28 0 0 1 1200,68 V1572 A28,28 0 0 1 1172,1600 H28 A28,28 0 0 1 0,1572 V68 A28,28 0 0 1 28,40 Z" fill="#FFFFFF" />
+
+  <!-- header -->
+  <rect x="64" y="90" width="110" height="28" rx="14" fill="#D1D5DB" />
+  <line x1="1108" y1="90" x2="1136" y2="118" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round" />
+  <line x1="1136" y1="90" x2="1108" y2="118" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round" />
+  <rect x="64" y="146" width="1072" height="2" fill="#F3F4F6" />
+
+  <!-- category tabs (active: 카테고리) -->
+  <rect x="64" y="192" width="90" height="18" rx="9" fill="#374151" />
+  <rect x="178" y="192" width="70" height="18" rx="9" fill="#D1D5DB" />
+  <rect x="272" y="192" width="70" height="18" rx="9" fill="#D1D5DB" />
+  <rect x="366" y="192" width="100" height="18" rx="9" fill="#D1D5DB" />
+  <rect x="64" y="236" width="1072" height="2" fill="#F3F4F6" />
+  <rect x="64" y="234" width="90" height="4" rx="2" fill="#B32576" />
+
+  <!-- checkbox list -->
+  <rect x="64" y="300" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="303" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="304" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <rect x="64" y="364" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="367" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="368" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <rect x="64" y="428" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="431" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="432" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <rect x="64" y="492" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="495" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="496" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <rect x="64" y="556" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="559" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="560" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <rect x="64" y="620" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="100" y="623" width="150" height="14" rx="7" fill="#D1D5DB" />
+  <rect x="266" y="624" width="50" height="12" rx="6" fill="#E5E7EB" />
+
+  <!-- sticky footer: cancel + primary CTA -->
+  <rect x="64" y="1484" width="1072" height="2" fill="#F3F4F6" />
+  <rect x="64" y="1504" width="280" height="64" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <rect x="164" y="1528" width="80" height="16" rx="8" fill="#9CA3AF" />
+  <rect x="372" y="1504" width="764" height="64" rx="14" fill="#B32576" />
+  <rect x="664" y="1528" width="180" height="16" rx="8" fill="#FFFFFF" opacity="0.9" />
+</svg>

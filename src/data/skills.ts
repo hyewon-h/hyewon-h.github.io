@@ -5,59 +5,92 @@ export const skills: SkillCategory[] = [
     category: "Core",
     skills: [
       {
-        name: "Semantic HTML5",
+        name: "HTML5",
         description:
-          "웹 표준과 웹 접근성(WA)을 준수하며, 기계와 사람 모두가 이해하기 쉬운 논리적인 문서 구조를 설계합니다.",
+          "웹 표준과 웹 접근성을 고려한 시맨틱 마크업을 기반으로 논리적이고 구조적인 UI를 구현합니다.",
       },
       {
-        name: "Modern CSS3 / SCSS",
+        name: "CSS3 / SCSS",
         description:
-          "크로스 브라우징과 반응형 웹을 유연하게 구현하며, SCSS를 활용해 유지보수가 용이하고 체계적인 스타일 구조를 만듭니다.",
+          "반응형 레이아웃과 크로스 브라우징을 고려하며, SCSS를 활용해 유지보수하기 좋은 스타일 구조를 구현합니다.",
       },
       {
-        name: "JavaScript (ES6+)",
+        name: "JavaScript",
         description:
-          "DOM 조작과 비동기 통신을 매끄럽게 처리하며, 데이터 흐름을 이해하고 동적인 UI 인터랙션을 구현합니다.",
+          "DOM과 브라우저 동작을 이해하고, 다양한 UI 인터랙션과 동적인 화면을 구현합니다.",
       },
       {
         name: "TypeScript",
         description:
-          "정적 타이핑을 통해 컴포넌트의 데이터 구조를 명확히 정의하고, 런타임 에러를 방지하여 코드의 안정성을 높입니다.",
+          "컴포넌트와 데이터 구조를 명확하게 정의하고, 타입 기반의 안정적인 UI 개발을 지향합니다.",
       },
     ],
   },
+
   {
     category: "Frameworks",
     skills: [
       {
-        name: "React.js / Next.js",
+        name: "React",
         description:
-          "재사용 가능한 컴포넌트 단위로 UI를 설계하고, 가상 DOM의 특성을 이해하여 렌더링 성능 최적화를 고민합니다.",
-      },
-      {
-        name: "Tailwind CSS",
-        description:
-          "유틸리티 클래스를 활용해 일관된 디자인 시스템을 빠르게 화면에 녹여내며, 프로덕션 빌드 시 CSS 용량을 최적화합니다.",
+          "재사용 가능한 컴포넌트 단위로 UI를 설계하고, 서비스의 요구사항에 맞춰 효율적인 화면 구조를 구현합니다.",
       },
       {
         name: "styled-components",
         description:
-          "CSS-in-JS의 장점을 살려 컴포넌트 종속적인 스타일을 격리하고, props 기반의 동적 스타일링을 유연하게 다룹니다.",
+          "컴포넌트 단위의 스타일을 구성하고, props와 상태에 따른 동적인 UI 스타일을 구현합니다.",
       },
     ],
   },
+
+  {
+    category: "Architecture",
+    skills: [
+      {
+        name: "Component Design",
+        description:
+          "반복적으로 사용되는 UI를 컴포넌트화하고, 다양한 화면과 프로모션에 재사용할 수 있는 UI 구조를 설계합니다.",
+      },
+      {
+        name: "Monorepo / Yarn Workspace",
+        description:
+          "Yarn Workspace 기반 모노레포 환경에서 공통 UI 컴포넌트와 패키지를 구성하고 서비스 간 재사용 구조를 관리합니다.",
+      },
+      {
+        name: "Responsive Web",
+        description:
+          "모바일부터 데스크톱까지 다양한 화면 크기와 디바이스 환경을 고려한 반응형 UI를 구현합니다.",
+      },
+      {
+        name: "Web Accessibility",
+        description:
+          "시맨틱 마크업, 키보드 네비게이션, ARIA 등을 고려하여 다양한 사용자가 접근할 수 있는 UI를 구현합니다.",
+      },
+      {
+        name: "Cross Browsing",
+        description:
+          "Chrome, Safari, Firefox, Edge 및 모바일 브라우저 환경에서 발생하는 UI 차이를 고려하고 대응합니다.",
+      },
+    ],
+  },
+
   {
     category: "Tools",
     skills: [
       {
-        name: "Figma / Zeplin",
-        description:
-          "디자이너의 의도(그리드, 타이포그래피, 여백)를 정밀하게 분석하고 프로덕트에 완벽하게 싱크를 맞춥니다.",
-      },
-      {
         name: "Git / GitHub",
         description:
-          "브랜치 전략을 이해하고 코드 리뷰와 협업 흐름을 존중하며, 깔끔한 커밋 컨벤션을 유지하려 노력합니다.",
+          "브랜치 기반의 협업 환경에서 변경 사항을 관리하고, 개발 과정에서 효율적으로 버전 관리를 수행합니다.",
+      },
+      {
+        name: "Adobe Photoshop / Illustrator",
+        description:
+          "이미지 편집과 그래픽 작업이 가능하며, UI 구현에 필요한 디자인 요소를 직접 보완하고 활용합니다.",
+      },
+      {
+        name: "Figma / Zeplin",
+        description:
+          "디자인의 레이아웃, 타이포그래피, 간격 및 컴포넌트 구조를 분석하고 이를 실제 UI로 구현합니다.",
       },
     ],
   },

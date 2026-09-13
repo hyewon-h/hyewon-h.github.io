@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- card shadow -->
+  <rect x="92" y="122" width="1440" height="680" rx="24" fill="#000000" opacity="0.05" />
+
+  <!-- card -->
+  <rect x="80" y="110" width="1440" height="680" rx="24" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+
+  <!-- banner image (left half) -->
+  <path d="M104,110 H640 V790 H104 A24,24 0 0 1 80,766 V134 A24,24 0 0 1 104,110 Z" fill="#D1D5DB" />
+
+  <!-- title -->
+  <rect x="680" y="170" width="520" height="36" rx="18" fill="#D1D5DB" />
+
+  <!-- nested product row (scrolls independently from the banner) -->
+  <rect x="680" y="260" width="180" height="180" rx="16" fill="#E5E7EB" />
+  <rect x="680" y="452" width="120" height="16" rx="8" fill="#D1D5DB" />
+
+  <rect x="880" y="260" width="180" height="180" rx="16" fill="#E5E7EB" />
+  <rect x="880" y="452" width="120" height="16" rx="8" fill="#D1D5DB" />
+
+  <rect x="1080" y="260" width="180" height="180" rx="16" fill="#E5E7EB" />
+  <rect x="1080" y="452" width="120" height="16" rx="8" fill="#D1D5DB" />
+</svg>

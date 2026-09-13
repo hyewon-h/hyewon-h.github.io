@@ -29,7 +29,7 @@ export const ProjectThumbnailWrap = styled.div`
 
 export const ProjectThumbnail = styled.div`
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: ${({ theme }) => theme.colors.gray100};
 
@@ -39,6 +39,10 @@ export const ProjectThumbnail = styled.div`
     img {
       transition: transform 0.3s ease;
     }
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    aspect-ratio: 16 / 9;
   }
 `;
 

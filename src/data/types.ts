@@ -133,14 +133,12 @@ export interface Project {
   description: string;
   tags: string[];
   thumbnailUrl?: string;
+  thumbnailUrlMobile?: string;
   siteUrl?: string;
   githubUrl?: string;
   featured?: boolean;
-  /** 클릭 시 Modal로 보여줄 상세 (type에 따라 렌더링 컴포넌트가 달라짐) */
   detail?: ProjectDetail;
-  /** 데모 모달 상단에 노출하는 실제 컴포넌트명 (영문) */
   componentName: string;
-  /** 데모 모달 하단 "VIEW CODE"에서 보여주는 핵심 코드 */
   codeSnippet: string;
 }
 
@@ -167,6 +165,5 @@ export interface WorkProject {
   tasks: string[];
   achievements: string[];
   tags: string[];
-  /** 실제 운영 중인 페이지 링크 (있을 때만 타이틀 옆에 바로가기 노출) */
   siteUrl?: string;
 }

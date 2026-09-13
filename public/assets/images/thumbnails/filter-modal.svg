@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- dimmed page content behind the drawer -->
+  <rect x="800" y="310" width="320" height="280" rx="20" fill="#E5E7EB" />
+  <rect x="1160" y="310" width="320" height="280" rx="20" fill="#E5E7EB" />
+
+  <!-- scrim over dimmed background -->
+  <rect x="640" y="0" width="960" height="900" fill="#000000" opacity="0.32" />
+
+  <!-- drawer panel (left, full height, rounded on the right edge only) -->
+  <path d="M0,0 H612 A28,28 0 0 1 640,28 V872 A28,28 0 0 1 612,900 H0 Z" fill="#FFFFFF" />
+
+  <!-- header -->
+  <rect x="64" y="90" width="160" height="28" rx="14" fill="#D1D5DB" />
+  <line x1="544" y1="86" x2="572" y2="114" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round" />
+  <line x1="572" y1="86" x2="544" y2="114" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round" />
+  <rect x="64" y="146" width="512" height="2" fill="#F3F4F6" />
+
+  <!-- color chips -->
+  <rect x="64" y="210" width="90" height="16" rx="8" fill="#E5E7EB" />
+  <circle cx="100" cy="280" r="24" fill="#111827" />
+  <circle cx="172" cy="280" r="24" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" />
+  <circle cx="244" cy="280" r="30" fill="none" stroke="#B32576" stroke-width="4" />
+  <circle cx="244" cy="280" r="24" fill="#B32576" />
+  <circle cx="316" cy="280" r="24" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2" />
+
+  <!-- price range slider -->
+  <rect x="64" y="400" width="90" height="16" rx="8" fill="#E5E7EB" />
+  <rect x="64" y="460" width="480" height="8" rx="4" fill="#E5E7EB" />
+  <rect x="180" y="460" width="220" height="8" rx="4" fill="#B32576" />
+  <circle cx="180" cy="464" r="16" fill="#FFFFFF" stroke="#B32576" stroke-width="4" />
+  <circle cx="400" cy="464" r="16" fill="#FFFFFF" stroke="#B32576" stroke-width="4" />
+
+  <!-- sticky footer -->
+  <rect x="64" y="784" width="512" height="2" fill="#F3F4F6" />
+  <rect x="64" y="804" width="512" height="64" rx="14" fill="#B32576" />
+  <rect x="267" y="828" width="110" height="16" rx="8" fill="#FFFFFF" opacity="0.9" />
+</svg>

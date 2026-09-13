@@ -73,11 +73,12 @@ export const ArchiveHorizontalScrollWrap = styled.div`
 
 export const PortfolioGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
 
-  @media ${({ theme }) => theme.media.smMax} {
-    gap: ${mixin.pxToVw("24")};
+  @media ${({ theme }) => theme.media.pc} {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
   }
 `;
 

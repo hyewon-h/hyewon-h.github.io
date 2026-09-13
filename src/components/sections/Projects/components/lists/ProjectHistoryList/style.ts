@@ -199,8 +199,7 @@ export const SiteLink = styled.a`
   color: ${({ theme }) => theme.colors.gray600};
   transition:
     color 0.2s,
-    border-color 0.2s,
-    background 0.2s;
+    border-color 0.2s;
 
   svg {
     width: 13px;
@@ -212,7 +211,6 @@ export const SiteLink = styled.a`
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.primary};
-    background: ${({ theme }) => theme.colors.primary}0d;
 
     svg {
       animation: siteLinkArrowNudge 0.8s ease-in-out infinite;

@@ -23,7 +23,13 @@ const ProjectCard = ({ project, className, onClick }: IProps) => {
       {project.thumbnailUrl && (
         <S.ProjectThumbnailWrap>
           <S.ProjectThumbnail>
-            <Img src={project.thumbnailUrl} alt={project.title} />
+            <Img
+              src={project.thumbnailUrl}
+              alt={project.title}
+              {...(project.thumbnailUrlMobile && {
+                mobileSrc: project.thumbnailUrlMobile,
+              })}
+            />
           </S.ProjectThumbnail>
           <S.ProjectTags>
             {project.tags.map((tag) => (

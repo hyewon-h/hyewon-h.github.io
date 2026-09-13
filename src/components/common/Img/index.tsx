@@ -1,10 +1,13 @@
 import { memo } from "react";
 import { classNameBind } from "@/utils/commonUtils";
+import { theme } from "@/styles/theme";
 import * as S from "./style";
 
 export interface IProps {
-  /** 이미지 경로 */
+  /** 이미지 경로 (PC 뷰포트, mobileSrc 없으면 전체 뷰포트) */
   src: string;
+  /** 모바일 전용 이미지 경로 (있으면 pc 브레이크포인트 미만에서 사용) */
+  mobileSrc?: string;
   /** 대체 텍스트 */
   alt?: string;
   /** 너비 */
@@ -25,6 +28,7 @@ export interface IProps {
 
 const Img = ({
   src,
+  mobileSrc,
   alt,
   width,
   height,
@@ -36,7 +40,7 @@ const Img = ({
   ...props
 }: IProps) => {
   const imgProps: any = {
-    src,
+    src: mobileSrc || src,
     alt,
     onError,
     onLoad,
@@ -57,7 +61,14 @@ const Img = ({
 
   return (
     <S.Wrapper {...wrapperProps}>
-      <S.Img {...innerImgProps} />
+      {mobileSrc ? (
+        <picture>
+          <source media={theme.media.pc} srcSet={src} />
+          <S.Img {...innerImgProps} />
+        </picture>
+      ) : (
+        <S.Img {...innerImgProps} />
+      )}
     </S.Wrapper>
   );
 };
