@@ -13,7 +13,7 @@ export const Stepper = styled.div<{ $disabled: boolean }>`
     ${mixin.flex({ align: "center", justify: "center" })};
     width: 28px;
     height: 100%;
-    background: ${({ theme }) => theme.colors.white};
+    background: #fff;
     transition: background 0.15s ease;
 
     svg {
@@ -49,7 +49,7 @@ export const Stepper = styled.div<{ $disabled: boolean }>`
     font-weight: 500;
     font-size: 13px;
     color: ${({ theme }) => theme.colors.gray900};
-    background: ${({ theme }) => theme.colors.white};
+    background: #fff;
 
     -moz-appearance: textfield;
     &::-webkit-outer-spin-button,

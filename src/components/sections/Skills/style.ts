@@ -153,11 +153,9 @@ export const SkillName = styled.span`
 
 export const SkillDescription = styled.p`
   font-size: 11.5px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.colors.white};
-  line-height: 1.6;
-  margin: 0;
+  line-height: 130%;
   word-break: keep-all;
+  color: #fff;
 
   @media ${({ theme }) => theme.media.smMax} {
     font-size: ${mixin.pxToVw("11.5")};

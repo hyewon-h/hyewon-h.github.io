@@ -8,7 +8,7 @@ export const HeaderWrapper = styled.header<{ $isScrolled: boolean }>`
   right: 0;
   z-index: 100;
   height: 50px;
-  background-color: ${({ $isScrolled }) =>
+  background: ${({ $isScrolled }) =>
     $isScrolled ? "rgba(255, 255, 255, 0.8)" : "transparent"};
   backdrop-filter: ${({ $isScrolled }) => ($isScrolled ? "blur(4px)" : "none")};
   box-shadow: ${({ $isScrolled }) =>
@@ -90,7 +90,7 @@ export const Overlay = styled.div`
   position: fixed;
   inset: 0;
   z-index: 101;
-  background-color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.4);
 `;
 
 export const MobileNav = styled.div<{ $isOpen: boolean }>`
@@ -100,7 +100,7 @@ export const MobileNav = styled.div<{ $isOpen: boolean }>`
   bottom: 0;
   z-index: 102;
   width: 260px;
-  background-color: ${({ theme }) => theme.colors.white};
+  background: #fff;
   transform: translateX(${({ $isOpen }) => ($isOpen ? "0" : "100%")});
   transition: transform 0.3s ease;
 

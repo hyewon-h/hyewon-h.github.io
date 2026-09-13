@@ -234,7 +234,7 @@ export const CodeBlock = styled.div`
     }
   }
 
-  /* PC는 화면이 넉넉하니 줄바꿈 대신 원래 들여쓰기를 유지하고 가로 스크롤로 본다 */
+  /* PC는 화면이 넉넉하니 줄바꿈 대신 원래 들여쓰기를 유지하고 가로 스크롤로 봄 */
   @media ${({ theme }) => theme.media.pc} {
     code {
       width: max-content;

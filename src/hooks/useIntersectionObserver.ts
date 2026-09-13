@@ -2,7 +2,7 @@ import { useEffect, useState, RefObject } from "react";
 
 /**
  * 요소가 뷰포트에 보이는지 감지하는 훅
- * 무한 스크롤, 레이지 로딩, 스크롤 애니메이션에 사용됩니다
+ * 무한 스크롤, 레이지 로딩, 스크롤 애니메이션에 사용됨
  *
  * @param ref - 감지할 요소의 ref 객체
  * @param options - IntersectionObserver 옵션

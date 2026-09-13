@@ -96,9 +96,15 @@ export const ModalContainer = styled.div<{
     `}
 
   @media ${({ theme }) => theme.media.pc} {
-    max-height: 90vh;
+    ${({ $type }) =>
+      $type !== "drawer" &&
+      css`
+        max-height: 90vh;
+      `}
 
-    ${({ $size }) => {
+    ${({ $size, $type }) => {
+      if ($type === "drawer") return null;
+
       switch ($size) {
         case "small":
           return css`

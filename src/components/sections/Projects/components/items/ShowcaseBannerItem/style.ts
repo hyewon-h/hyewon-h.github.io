@@ -30,7 +30,7 @@ export const ShowcaseBannerItem = styled.div`
   }
 
   /* 배너 영역 높이: 375px 기준 400px을 vw로 유동 처리해
-     375 이하/이상 구간 모두 화면 폭에 비례해서 늘고 줄어들도록 유지한다.
+     375 이하/이상 구간 모두 화면 폭에 비례해서 늘고 줄어들도록 유지함
      (pc 브레이크포인트에서만 638px 고정) */
   .banner-box {
     position: relative;
@@ -118,7 +118,7 @@ export const ShowcaseBannerItem = styled.div`
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: #1a1a1a;
+        background: #1a1a1a;
         opacity: 0.4;
         z-index: 1;
       }

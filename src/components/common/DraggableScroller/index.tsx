@@ -14,7 +14,7 @@ export interface IProps {
 /**
  * PC에서 마우스로 끌어서 가로 스크롤하는 래퍼
  * - 터치 스크롤은 브라우저 기본 동작을 그대로 사용
- * - 드래그 거리가 threshold를 넘어야 dragging 상태로 보고 클릭을 막는다
+ * - 드래그 거리가 threshold를 넘어야 dragging 상태로 보고 클릭을 막음
  */
 const DraggableScroller: React.FC<IProps> = ({ children, className }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ const DraggableScroller: React.FC<IProps> = ({ children, className }) => {
       const hasMovedPastThreshold =
         movedX > DRAG_THRESHOLD_PX || movedY > DRAG_THRESHOLD_PX;
 
-      // 클릭(미세 움직임)과 드래그를 구분. threshold 전에 pointer-events:none 하면 탭 클릭이 막힌다
+      // 클릭(미세 움직임)과 드래그를 구분. threshold 전에 pointer-events:none 하면 탭 클릭이 막힘
       if (hasMovedPastThreshold) {
         ref.current.classList.add("dragging");
       }

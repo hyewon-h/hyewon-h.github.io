@@ -21,7 +21,6 @@ export const SearchField = styled.div`
   height: 44px;
   padding: 0 12px;
   border: 1px solid ${({ theme }) => theme.colors.gray300};
-  border-radius: 22px;
   background: #fff;
   transition: border-color 0.15s ease;
 
@@ -65,7 +64,6 @@ export const SearchField = styled.div`
     gap: ${mixin.pxToVw("8")};
     height: ${mixin.pxToVw("44")};
     padding: ${mixin.pxToVw("0 12")};
-    border-radius: ${mixin.pxToVw("22")};
 
     .icon {
       font-size: ${mixin.pxToVw("16")};
@@ -84,9 +82,8 @@ export const SearchField = styled.div`
 
   @media ${({ theme }) => theme.media.pc} {
     gap: 9px;
-    height: 51px;
+    height: 44px;
     padding: 0 14px;
-    border-radius: 25px;
 
     .icon {
       font-size: 16px;
@@ -287,9 +284,8 @@ export const RecentList = styled.ul`
     }
 
     .del {
-      width: 22px;
-      height: 22px;
-      font-size: 12px;
+      width: 14px;
+      height: 14px;
     }
   }
 `;

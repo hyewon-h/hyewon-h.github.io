@@ -11,12 +11,12 @@ export const AccordionItem = styled.div`
 
 export const AccordionHeader = styled.button`
   width: 100%;
-  font-size: 16px;
+  font-size: 14px;
   padding: 16px;
   text-align: left;
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("16")};
+    font-size: ${mixin.pxToVw("14")};
     padding: ${mixin.pxToVw("16")};
   }
 `;

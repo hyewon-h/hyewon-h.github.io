@@ -134,7 +134,7 @@ const baseButton = css`
 export const CTAButton = styled.a`
   ${baseButton}
   background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.white};
+  color: #fff;
   border: 1px solid ${({ theme }) => theme.colors.primary};
 
   &:hover {

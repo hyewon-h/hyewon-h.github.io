@@ -62,9 +62,9 @@ const chipStyle = css`
 
 export const FilterChip = styled.div`
   ${chipStyle}
-  border: 1px solid ${({ theme }) => theme.colors.primaryLight};
-  background: rgba(179, 37, 118, 0.06);
-  color: ${({ theme }) => theme.colors.primaryDark};
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
 
   button {
     ${mixin.flex({ align: "center", justify: "center" })};

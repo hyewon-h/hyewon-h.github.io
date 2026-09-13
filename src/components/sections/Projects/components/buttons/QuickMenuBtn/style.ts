@@ -22,7 +22,7 @@ export const QuickMenuBtn = styled(Button)<IProps>`
     height: 28px;
     border-radius: 2px;
     overflow: hidden;
-    background-color: #eee;
+    background: #eee;
   }
 
   .text {

@@ -15,10 +15,6 @@ export const CheckboxWrapper = styled.label`
   @media ${({ theme }) => theme.media.smMax} {
     gap: ${mixin.pxToVw("8")};
   }
-
-  @media ${({ theme }) => theme.media.pc} {
-    gap: 9px;
-  }
 `;
 
 export const CheckboxInput = styled.input`
@@ -29,12 +25,11 @@ export const CheckboxInput = styled.input`
 `;
 
 export const CheckboxCustom = styled.div`
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border: 1px solid ${({ theme }) => theme.colors.gray300};
   border-radius: 4px;
   position: relative;
-  transition: all 0.2s ease;
   ${mixin.flex({ align: "center", justify: "center" })};
 
   ${CheckboxInput}:checked + & {
@@ -47,25 +42,18 @@ export const CheckboxCustom = styled.div`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    width: ${mixin.pxToVw("20")};
-    height: ${mixin.pxToVw("20")};
+    width: ${mixin.pxToVw("18")};
+    height: ${mixin.pxToVw("18")};
     border-radius: ${mixin.pxToVw("4")};
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    width: 23px;
-    height: 23px;
-    border-radius: 4px;
   }
 `;
 
 export const CheckIcon = styled.span`
   color: white;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
   opacity: 0;
   transform: scale(0);
-  transition: all 0.2s ease;
 
   ${CheckboxInput}:checked ~ ${CheckboxCustom} & {
     opacity: 1;
@@ -73,24 +61,16 @@ export const CheckIcon = styled.span`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("14")};
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    font-size: 14px;
+    font-size: ${mixin.pxToVw("12")};
   }
 `;
 
 export const CheckboxLabel = styled.span`
-  font-size: 16px;
+  font-size: 14px;
   color: ${({ theme }) => theme.colors.gray700};
   user-select: none;
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("16")};
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    font-size: 16px;
+    font-size: ${mixin.pxToVw("14")};
   }
 `;

@@ -15,10 +15,6 @@ export const RadioWrapper = styled.label`
   @media ${({ theme }) => theme.media.smMax} {
     gap: ${mixin.pxToVw("8")};
   }
-
-  @media ${({ theme }) => theme.media.pc} {
-    gap: 9px;
-  }
 `;
 
 export const RadioInput = styled.input`
@@ -29,12 +25,11 @@ export const RadioInput = styled.input`
 `;
 
 export const RadioCustom = styled.div`
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border: 1px solid ${({ theme }) => theme.colors.gray300};
   border-radius: 50%;
   position: relative;
-  transition: all 0.2s ease;
 
   &:before {
     content: "";
@@ -46,7 +41,6 @@ export const RadioCustom = styled.div`
     height: 8px;
     border-radius: 50%;
     background: ${({ theme }) => theme.colors.primary};
-    transition: transform 0.2s ease;
   }
 
   ${RadioInput}:checked + & {
@@ -62,36 +56,22 @@ export const RadioCustom = styled.div`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    width: ${mixin.pxToVw("20")};
-    height: ${mixin.pxToVw("20")};
+    width: ${mixin.pxToVw("18")};
+    height: ${mixin.pxToVw("18")};
 
     &:before {
       width: ${mixin.pxToVw("8")};
       height: ${mixin.pxToVw("8")};
     }
   }
-
-  @media ${({ theme }) => theme.media.pc} {
-    width: 23px;
-    height: 23px;
-
-    &:before {
-      width: 9px;
-      height: 9px;
-    }
-  }
 `;
 
 export const RadioLabel = styled.span`
-  font-size: 16px;
+  font-size: 14px;
   color: ${({ theme }) => theme.colors.gray700};
   user-select: none;
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("16")};
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    font-size: 16px;
+    font-size: ${mixin.pxToVw("14")};
   }
 `;

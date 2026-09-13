@@ -42,21 +42,17 @@ export const ClearButton = styled.button`
 
 export const InputField = styled.input<IProps>`
   width: 100%;
-  padding: ${({ $clearable }) =>
-    $clearable ? "12px 36px 12px 16px" : "12px 16px"};
+  height: 40px;
+  padding: ${({ $clearable }) => ($clearable ? "0 36px 0 16px" : "0 16px")};
   border: 1px solid
     ${({ $error, theme }) => ($error ? "#ff4757" : theme.colors.gray300)};
-  font-size: 16px;
+  font-size: 14px;
   background: #fff;
-  transition: all 0.2s ease;
 
   &:focus {
     outline: none;
     border-color: ${({ $error, theme }) =>
-      $error ? "#ff4757" : theme.colors.primary};
-    box-shadow: 0 0 0 1px
-      ${({ $error, theme }) =>
-        $error ? "#ff475720" : theme.colors.primaryLight};
+      $error ? "#ff4757" : theme.colors.black};
   }
 
   &:disabled {
@@ -70,15 +66,10 @@ export const InputField = styled.input<IProps>`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
+    height: ${mixin.pxToVw("40")};
     padding: ${({ $clearable }) =>
-      $clearable ? mixin.pxToVw("12 36 12 16") : mixin.pxToVw("12 16")};
-    font-size: ${mixin.pxToVw("16")};
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    padding: ${({ $clearable }) =>
-      $clearable ? "14px 41px 14px 18px" : "14px 18px"};
-    font-size: 16px;
+      $clearable ? mixin.pxToVw("0 36 0 16") : mixin.pxToVw("0 16")};
+    font-size: ${mixin.pxToVw("14")};
   }
 `;
 

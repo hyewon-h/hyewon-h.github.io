@@ -47,25 +47,6 @@ export const GlobalStyles = createGlobalStyle`
   html, body {
     min-width: 320px;
     min-height: 100%;
-    
-    &:has(.is-app)  {
-      .slider-handles .handle,
-      .list .item,
-      label,
-      a,
-      button {
-        -webkit-tap-highlight-color: transparent;
-      }
-    }
-
-    &:has(.discovery-page, .discovery-keywords-page){
-      background-color: #1a1a1a;
-
-      #container,
-      #container .content {
-        background-color: #1a1a1a;
-      }
-    }
   }
 
   body,input,select,textarea,button {

@@ -2,7 +2,7 @@ import { useState } from "react";
 
 /**
  * localStorage와 동기화되는 상태 관리 훅
- * 페이지를 새로고침해도 데이터가 유지됩니다
+ * 페이지를 새로고침해도 데이터가 유지됨
  *
  * @template T - 저장할 값의 타입
  * @param key - localStorage에 저장될 키 이름

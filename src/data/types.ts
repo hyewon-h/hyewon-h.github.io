@@ -107,6 +107,24 @@ export type ProjectDetail =
       options: ProjectCustomSelectOption[];
       /** 선택 옵션 영역에서 총 금액 계산에 쓰는 상품 기본 단가 (원) */
       price?: number;
+    }
+  | {
+      type: "gnbSearch";
+    }
+  | {
+      type: "categoryMenu";
+      items: string[];
+    }
+  | {
+      type: "textEditor";
+      placeholder?: string;
+    }
+  | {
+      type: "draggableScroll";
+      items: string[];
+    }
+  | {
+      type: "toast";
     };
 
 export interface Project {

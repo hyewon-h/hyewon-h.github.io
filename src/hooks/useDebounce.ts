@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 /**
  * 값이 변경된 후 일정 시간이 지나야 업데이트되는 디바운스 훅
- * 검색창, 자동저장 등 빈번한 입력에서 API 호출을 줄일 때 유용합니다
+ * 검색창, 자동저장 등 빈번한 입력에서 API 호출을 줄일 때 유용함
  *
  * @template T - 디바운스할 값의 타입
  * @param value - 디바운스할 값

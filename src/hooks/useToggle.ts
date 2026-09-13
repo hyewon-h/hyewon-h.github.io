@@ -21,13 +21,13 @@ import { useState, useCallback } from "react";
 export const useToggle = (initialValue = false) => {
   const [value, setValue] = useState(initialValue);
 
-  /** 현재 상태를 반전시킵니다 (true ↔ false) */
+  /** 현재 상태를 반전시킴 (true ↔ false) */
   const toggle = useCallback(() => setValue((prev) => !prev), []);
 
-  /** 상태를 true로 설정합니다 */
+  /** 상태를 true로 설정함 */
   const setTrue = useCallback(() => setValue(true), []);
 
-  /** 상태를 false로 설정합니다 */
+  /** 상태를 false로 설정함 */
   const setFalse = useCallback(() => setValue(false), []);
 
   return { value, toggle, setTrue, setFalse };

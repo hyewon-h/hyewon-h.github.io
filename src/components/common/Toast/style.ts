@@ -41,7 +41,7 @@ export const ToastItem = styled.div<{ $type: ToastType; $closing: boolean }>`
   gap: 10px;
   padding: 10px 14px;
   border-radius: 4px;
-  color: ${({ theme }) => theme.colors.white};
+  color: #fff;
   background: ${({ theme }) => theme.colors.gray900};
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   pointer-events: auto;

@@ -17,7 +17,7 @@ export const MainVisualBnrList = styled.div`
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.03);
+        background: rgba(0, 0, 0, 0.03);
         transition: background-color 0.3s ease;
       }
     }
@@ -30,7 +30,7 @@ export const MainVisualBnrList = styled.div`
 
         video,
         &:has(video) {
-          background-color: #222;
+          background: #222;
         }
       }
 

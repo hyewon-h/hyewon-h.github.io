@@ -20,7 +20,6 @@ export const ProjectsInner = styled.div`
   margin: 0 auto;
 `;
 
-// Tab
 export const TabBar = styled.div`
   ${mixin.flex({})};
   border-bottom: 1px solid ${({ theme }) => theme.colors.gray200};
@@ -72,7 +71,6 @@ export const ArchiveHorizontalScrollWrap = styled.div`
   overflow-x: auto;
 `;
 
-// Portfolio grid
 export const PortfolioGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -83,7 +81,6 @@ export const PortfolioGrid = styled.div`
   }
 `;
 
-// Component Archive - productShowcase 데모
 export const ProductShowcaseWrap = styled.div`
   ${mixin.flex({ direction: "column" })};
   gap: 24px;
@@ -115,7 +112,6 @@ export const ProductShowcaseFooter = styled.div`
   }
 `;
 
-// Component Archive - itemsScrollBar 데모
 export const ArchiveScrollWrap = styled.div`
   width: 100%;
   overflow: hidden;
@@ -162,7 +158,6 @@ export const ArchiveGridItem = styled.div`
   }
 `;
 
-// Component Archive - customSelect 데모
 export const CustomSelectDemoWrap = styled.div`
   max-width: 360px;
 `;
@@ -217,5 +212,82 @@ export const CustomSelectNextElement = styled.div`
     padding: ${mixin.pxToVw("14 16")};
     font-size: ${mixin.pxToVw("13")};
     border-radius: ${mixin.pxToVw("4")};
+  }
+`;
+
+export const GnbSearchDemoWrap = styled.div`
+  min-height: 420px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    min-height: ${mixin.pxToVw("420")};
+  }
+`;
+
+export const CategoryMenuDemoWrap = styled.div`
+  ${mixin.flex({ direction: "column", align: "stretch" })};
+  gap: 12px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("12")};
+  }
+`;
+
+export const CategoryMenuCaption = styled.p`
+  font-size: 13px;
+  color: ${({ theme }) => theme.colors.gray500};
+
+  @media ${({ theme }) => theme.media.smMax} {
+    font-size: ${mixin.pxToVw("13")};
+  }
+`;
+
+export const TextEditorDemoWrap = styled.div`
+  max-width: 480px;
+`;
+
+export const DraggableDemoItem = styled.div`
+  ${mixin.flex({ align: "center", justify: "center" })};
+  flex-shrink: 0;
+  min-width: 140px;
+  margin-right: 8px;
+  min-height: 80px;
+  background: ${({ theme }) => theme.colors.gray50};
+  color: ${({ theme }) => theme.colors.gray700};
+  font-size: 14px;
+  font-weight: 600;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    min-width: ${mixin.pxToVw("140")};
+    margin-right: ${mixin.pxToVw("8")};
+    min-height: ${mixin.pxToVw("80")};
+    font-size: ${mixin.pxToVw("14")};
+  }
+`;
+
+export const ToastTriggerRow = styled.div`
+  ${mixin.flex({ wrap: "wrap" })};
+  gap: 8px;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("8")};
+  }
+`;
+
+export const ToastTriggerBtn = styled.button`
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: ${({ theme }) => theme.colors.gray100};
+  color: ${({ theme }) => theme.colors.gray700};
+  font-size: 13px;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.gray200};
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("8 14")};
+    border-radius: ${mixin.pxToVw("6")};
+    font-size: ${mixin.pxToVw("13")};
   }
 `;

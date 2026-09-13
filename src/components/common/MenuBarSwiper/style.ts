@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const MenuBarSwiper = styled.div`
   overflow: hidden;
   position: relative;
-  background-color: #fff;
+  background: #fff;
 
   .swiper {
     .swiper-slide {

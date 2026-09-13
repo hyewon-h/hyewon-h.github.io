@@ -15,6 +15,12 @@ export const ProjectCard = styled.article<{ $clickable: boolean }>`
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 2px;
   }
+
+  &.mobile-only {
+    @media ${({ theme }) => theme.media.pc} {
+      display: none;
+    }
+  }
 `;
 
 export const ProjectThumbnailWrap = styled.div`
@@ -58,7 +64,7 @@ export const ProjectTag = styled.span`
   height: 22px;
   padding: 0 8px;
   background: ${({ theme }) => theme.colors.gray900};
-  color: ${({ theme }) => theme.colors.white};
+  color: #fff;
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -71,12 +77,12 @@ export const ProjectTag = styled.span`
 `;
 
 export const ProjectCardBody = styled.div`
-  padding: 20px;
+  padding: 22px 12px 0;
   ${mixin.flex({ direction: "column" })};
   gap: 10px;
 
   @media ${({ theme }) => theme.media.smMax} {
-    padding: ${mixin.pxToVw("20")};
+    padding: ${mixin.pxToVw("22 12 0")};
     gap: ${mixin.pxToVw("10")};
   }
 `;
@@ -117,11 +123,14 @@ export const ProjectTitle = styled.h3`
 export const ProjectDesc = styled.p`
   font-size: 14px;
   line-height: 170%;
-  min-height: 6.8em;
   color: ${({ theme }) => theme.colors.gray600};
   ${mixin.ellipsis(4)};
 
   @media ${({ theme }) => theme.media.smMax} {
     font-size: ${mixin.pxToVw("14")};
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    min-height: 95px;
   }
 `;

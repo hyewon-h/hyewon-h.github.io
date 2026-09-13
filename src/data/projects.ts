@@ -356,4 +356,126 @@ const handleSelect = (opt) => {
       ],
     },
   },
+  {
+    id: 9,
+    title: "GNB 검색창",
+    description:
+      "최근/인기 검색어를 보여주는 PC 검색창입니다. 바깥을 클릭하면 자동으로 닫히고, 검색한 단어는 중복 제거 후 최신순으로 최대 10개까지 유지됩니다.",
+    tags: ["Click Outside", "Recent/Popular"],
+    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    componentName: "GnbSearch",
+    codeSnippet: `// 바깥 클릭 시 드롭다운 닫기 (공통 훅으로 분리)
+useClickOutside(wrapRef, () => setOpen(false));
+
+// 최근 검색어에 추가: 중복 제거 후 맨 앞으로, 최대 10개까지만 유지
+const addRecent = (word) => {
+  setRecent((prev) => [word, ...prev.filter((w) => w !== word)].slice(0, MAX_RECENT));
+};`,
+    detail: {
+      type: "gnbSearch",
+    },
+  },
+  {
+    id: 10,
+    title: "가로 메뉴 + 펼침 버튼",
+    description:
+      "가로 스크롤 카테고리 메뉴입니다. ResizeObserver로 콘텐츠가 넘치는지 감지해서 넘칠 때만 펼침 버튼을 노출하고, 펼치면 전체 목록이 그리드로 펼쳐집니다.",
+    tags: ["ResizeObserver", "Overflow Detect"],
+    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    componentName: "CategoryMenuBar",
+    codeSnippet: `// 메뉴 폭이 컨테이너보다 넓어지면(스크롤 발생) 펼침 버튼 노출
+const checkOverflow = () => {
+  const swiperEl = root.querySelector(".swiper");
+  const wrapperEl = root.querySelector(".swiper-wrapper");
+  setIsOverflow(swiperEl.clientWidth < wrapperEl.scrollWidth);
+};
+
+// 리사이즈에도 실시간으로 다시 계산
+const resizeObserver = new ResizeObserver(() => checkOverflow());
+resizeObserver.observe(swiperEl);`,
+    detail: {
+      type: "categoryMenu",
+      items: [
+        "전체",
+        "아우터",
+        "니트",
+        "티셔츠",
+        "원피스",
+        "팬츠",
+        "스커트",
+        "가방",
+        "슈즈",
+        "액세서리",
+        "주얼리",
+        "언더웨어",
+        "라이프",
+        "뷰티",
+      ],
+    },
+  },
+  {
+    id: 11,
+    title: "해시태그 하이라이트 에디터",
+    description:
+      "입력한 해시태그를 실시간으로 하이라이트하는 텍스트 에디터입니다. 투명한 textarea 아래 하이라이트 레이어를 겹쳐 스크롤을 동기화하고, 공백을 제외한 글자수를 제한합니다.",
+    tags: ["Hashtag Highlight", "Synced Overlay"],
+    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    componentName: "TextEditor",
+    codeSnippet: `// 해시태그(#로 시작하는 단어)만 찾아 span으로 감싸 하이라이트
+const regex = /(^|\\s)(#[^\\s#]+(?:[^\\s]+)*)/g;
+result += \`<span class="hashtag">\${hashtag}</span>\`;
+
+// textarea를 투명하게 만들고, 아래 하이라이트 레이어의 스크롤 위치를 동기화
+const handleScroll = () => {
+  highlightLayerRef.current.style.top = \`-\${textareaRef.current.scrollTop}px\`;
+};`,
+    detail: {
+      type: "textEditor",
+      placeholder: "해시태그를 입력해 보세요 (예: #오늘의코디)",
+    },
+  },
+  {
+    id: 12,
+    title: "PC 드래그 가로 스크롤",
+    description:
+      "PC에서 마우스로 끌어 가로 스크롤하는 래퍼입니다. 드래그 이동 거리가 임계값을 넘어야 드래그로 판정해, 살짝 눌렀다 떼는 클릭 동작과 구분합니다.",
+    tags: ["Drag to Scroll", "Click/Drag 구분"],
+    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    componentName: "DraggableScroller",
+    codeSnippet: `// 이동 거리가 threshold를 넘어야 드래그로 판정 (그 전엔 클릭으로 인식)
+const DRAG_THRESHOLD_PX = 10;
+
+const handleMouseMove = (e) => {
+  const movedX = Math.abs(e.clientX - startPosRef.current.x);
+  const movedY = Math.abs(e.clientY - startPosRef.current.y);
+  if (movedX > DRAG_THRESHOLD_PX || movedY > DRAG_THRESHOLD_PX) {
+    ref.current.classList.add("dragging"); // 드래그 중엔 클릭 이벤트 무시
+  }
+};`,
+    detail: {
+      type: "draggableScroll",
+      items: Array.from({ length: 10 }, (_, i) => `Item ${i + 1}`),
+    },
+  },
+  {
+    id: 13,
+    title: "전역 토스트 알림",
+    description:
+      "Provider 없이 어디서든 바로 호출할 수 있는 토스트입니다. 최초 호출 시 body에 별도 root를 마운트하고, useSyncExternalStore로 모듈 스코프 상태를 구독합니다.",
+    tags: ["useSyncExternalStore", "Imperative UI"],
+    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    componentName: "Toast",
+    codeSnippet: `// 모듈 스코프 상태를 useSyncExternalStore로 구독
+let toasts = [];
+const listeners = new Set();
+
+export const showToast = (message, options) => {
+  toasts = [...toasts, { id: ++idSeed, message, ...options }];
+  ensureMounted(); // 최초 호출 시에만 body에 root 생성
+  listeners.forEach((listener) => listener());
+};`,
+    detail: {
+      type: "toast",
+    },
+  },
 ];

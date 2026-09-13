@@ -32,8 +32,13 @@ import {
 } from "@/components/sections/Projects/components/misc/ArchiveModalMeta";
 import QuickMenuBar from "@/components/sections/Projects/components/menus/QuickMenuBar";
 import QuickMenuBtn from "@/components/sections/Projects/components/buttons/QuickMenuBtn";
+import CategoryMenuBar from "@/components/sections/Projects/components/menus/CategoryMenuBar";
 import Rating from "@/components/sections/Projects/components/controls/Rating";
 import QuantityStepper from "@/components/sections/Projects/components/controls/QuantityStepper";
+import GnbSearch from "@/components/common/GnbSearch";
+import TextEditor from "@/components/common/TextEditor";
+import DraggableScroller from "@/components/common/DraggableScroller";
+import { showToast } from "@/components/common/Toast";
 import * as S from "./style";
 
 const WORK_CATEGORIES: WorkProjectCategory[] = [
@@ -41,6 +46,12 @@ const WORK_CATEGORIES: WorkProjectCategory[] = [
   "주요 기능 개선",
   "마케팅 & 광고",
 ];
+
+// 컴포넌트 아카이브에서 모바일 화면에서만 노출할 컴포넌트
+const MOBILE_ONLY_COMPONENTS = new Set([
+  "CardBannerSwiperType",
+  "ShowcaseBannerList",
+]);
 
 type ProjectTab = "portfolio" | "work";
 
@@ -130,7 +141,7 @@ const ItemsScrollBarDemo = ({ items }: { items: string[] }) => {
   );
 };
 
-// "+2,000원" 같은 표기용 추가금 문자열에서 숫자만 뽑아낸다
+// "+2,000원" 같은 표기용 추가금 문자열에서 숫자만 뽑아냄
 const parseSurcharge = (surcharge?: string) =>
   surcharge ? Number(surcharge.replace(/[^0-9]/g, "")) : 0;
 
@@ -200,8 +211,8 @@ const CustomSelectDemo = ({
           옵션 리스트 위치: static (className=&quot;static&quot;)
         </S.CustomSelectStaticLabel>
         <S.CustomSelectStaticDesc>
-          옵션 리스트가 문서 흐름에 들어가서, 펼치면 뒤에 오는 엘리먼트가
-          아래로 밀립니다.
+          옵션 리스트가 문서 흐름에 들어가서, 펼치면 뒤에 오는 엘리먼트가 아래로
+          밀립니다.
         </S.CustomSelectStaticDesc>
         <CustomSelect
           className="static"
@@ -216,12 +227,36 @@ const CustomSelectDemo = ({
   );
 };
 
+// categoryMenu 데모: 선택된 카테고리를 캡션으로 표시
+const CategoryMenuDemo = ({ items }: { items: string[] }) => {
+  const [value, setValue] = useState<string | number>(items[0] ?? "");
+  const menuItems = items.map((label) => ({ value: label, label }));
+
+  return (
+    <S.CategoryMenuDemoWrap>
+      <CategoryMenuBar
+        items={menuItems}
+        selectedValue={value}
+        onChange={setValue}
+      />
+      <S.CategoryMenuCaption>
+        선택: {value} · 컨테이너보다 넓어지면 우측에 펼침 버튼이 나타납니다
+      </S.CategoryMenuCaption>
+    </S.CategoryMenuDemoWrap>
+  );
+};
+
 const Projects = () => {
   const [activeTab, setActiveTab] = useState<ProjectTab>("work");
   const [openProjectId, setOpenProjectId] = useState<number | null>(null);
 
   const openProject = projects.find((p) => p.id === openProjectId);
   const closeProject = () => setOpenProjectId(null);
+
+  // PC: 좌측 드로어(전체 높이) / 모바일: 풀스크린
+  const filterModalProps = isDesktop
+    ? { type: "drawer" as const, placement: "left" as const }
+    : { size: "fullscreen" as const };
 
   return (
     <S.ProjectsSection id="projects">
@@ -252,6 +287,9 @@ const Projects = () => {
                 key={project.id}
                 project={project}
                 onClick={() => project.detail && setOpenProjectId(project.id)}
+                {...(MOBILE_ONLY_COMPONENTS.has(project.componentName) && {
+                  className: "mobile-only",
+                })}
               />
             ))}
           </S.PortfolioGrid>
@@ -266,11 +304,7 @@ const Projects = () => {
       </S.ProjectsInner>
 
       {openProject?.detail?.type === "filterModal" && (
-        <FilterModal
-          isOpen
-          onClose={closeProject}
-          size={isDesktop ? "medium" : "fullscreen"}
-        />
+        <FilterModal isOpen onClose={closeProject} {...filterModalProps} />
       )}
 
       {openProject?.detail && openProject.detail.type !== "filterModal" && (
@@ -398,6 +432,81 @@ const Projects = () => {
                 price: openProject.detail.price,
               })}
             />
+          )}
+
+          {openProject.detail.type === "gnbSearch" && (
+            <S.GnbSearchDemoWrap>
+              <GnbSearch onSearch={(word) => console.log("검색:", word)} />
+            </S.GnbSearchDemoWrap>
+          )}
+
+          {openProject.detail.type === "categoryMenu" && (
+            <CategoryMenuDemo items={openProject.detail.items} />
+          )}
+
+          {openProject.detail.type === "textEditor" && (
+            <S.TextEditorDemoWrap>
+              <TextEditor
+                {...(openProject.detail.placeholder !== undefined && {
+                  placeholder: openProject.detail.placeholder,
+                })}
+              />
+            </S.TextEditorDemoWrap>
+          )}
+
+          {openProject.detail.type === "draggableScroll" && (
+            <DraggableScroller>
+              {openProject.detail.items.map((label) => (
+                <S.DraggableDemoItem key={label}>{label}</S.DraggableDemoItem>
+              ))}
+            </DraggableScroller>
+          )}
+
+          {openProject.detail.type === "toast" && (
+            <S.ToastTriggerRow>
+              <S.ToastTriggerBtn
+                type="button"
+                onClick={() =>
+                  showToast("저장되었습니다.", { type: "success" })
+                }
+              >
+                success
+              </S.ToastTriggerBtn>
+              <S.ToastTriggerBtn
+                type="button"
+                onClick={() =>
+                  showToast("오류가 발생했습니다.", { type: "error" })
+                }
+              >
+                error
+              </S.ToastTriggerBtn>
+              <S.ToastTriggerBtn
+                type="button"
+                onClick={() =>
+                  showToast("안내 메시지입니다.", { type: "info" })
+                }
+              >
+                info
+              </S.ToastTriggerBtn>
+              <S.ToastTriggerBtn
+                type="button"
+                onClick={() =>
+                  showToast("재고가 얼마 남지 않았어요.", { type: "warning" })
+                }
+              >
+                warning
+              </S.ToastTriggerBtn>
+              <S.ToastTriggerBtn
+                type="button"
+                onClick={() =>
+                  showToast("직접 닫아야 사라지는 토스트입니다.", {
+                    duration: 0,
+                  })
+                }
+              >
+                수동 닫기
+              </S.ToastTriggerBtn>
+            </S.ToastTriggerRow>
           )}
 
           <ViewCodeSection code={openProject.codeSnippet} />

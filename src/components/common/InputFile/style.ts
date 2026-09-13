@@ -7,11 +7,11 @@ export const Layout = styled.div`
   height: 40px;
   padding: 0 20px;
   border: 1px solid #e2e2e2;
-  background-color: #fff;
+  background: #fff;
   cursor: pointer;
 
   &.disabled {
-    background-color: #f6f6f6;
+    background: #f6f6f6;
     color: #bbb;
     cursor: not-allowed;
   }

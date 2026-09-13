@@ -4,8 +4,14 @@ import { mixin } from "@/styles/index";
 export const FilterModal = styled.div`
   ${mixin.flex({ direction: "column" })};
   width: 100%;
+  height: 100%;
 
   .tab-list {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+
     button {
       padding: 10px 12px;
     }
@@ -26,7 +32,13 @@ export const FilterModal = styled.div`
   }
 `;
 
-// 필터 그룹 패널(탭 콘텐츠) 스크롤 영역
+export const ScrollArea = styled.div`
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+`;
+
 export const Panel = styled.div`
   min-height: 240px;
   max-height: 46vh;
@@ -61,7 +73,6 @@ export const PanelTitle = styled.p`
   }
 `;
 
-// 체크박스 리스트
 export const CheckList = styled.ul`
   ${mixin.flex({ direction: "column" })};
   gap: 4px;
@@ -77,6 +88,7 @@ export const CheckRow = styled.li`
 
   .cnt {
     font-size: 13px;
+    margin-left: 4px;
     color: ${({ theme }) => theme.colors.gray400};
   }
 
@@ -85,11 +97,11 @@ export const CheckRow = styled.li`
 
     .cnt {
       font-size: ${mixin.pxToVw("13")};
+      margin-left: ${mixin.pxToVw("4")};
     }
   }
 `;
 
-// 컬러 그리드
 export const ColorGrid = styled.ul`
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -131,8 +143,8 @@ export const ColorItem = styled.li`
 
 export const Swatch = styled.button<{ $hex: string; $active: boolean }>`
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: ${({ $hex }) => $hex};
   border: 1px solid ${({ theme }) => theme.colors.gray200};
@@ -145,23 +157,22 @@ export const Swatch = styled.button<{ $hex: string; $active: boolean }>`
     position: absolute;
     inset: 0;
     ${mixin.flex({ align: "center", justify: "center" })};
-    font-size: 16px;
+    font-size: 13px;
     color: #fff;
     opacity: ${({ $active }) => ($active ? 1 : 0)};
     transition: opacity 0.15s ease;
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    width: ${mixin.pxToVw("44")};
-    height: ${mixin.pxToVw("44")};
+    width: ${mixin.pxToVw("32")};
+    height: ${mixin.pxToVw("32")};
 
     &:after {
-      font-size: ${mixin.pxToVw("16")};
+      font-size: ${mixin.pxToVw("13")};
     }
   }
 `;
 
-// 가격
 export const PriceBox = styled.div`
   padding: 8px 4px;
 
@@ -215,9 +226,9 @@ export const PriceInputs = styled.div`
   }
 `;
 
-// 선택된 필터 칩 바
 export const ChipBar = styled.div`
   width: 100%;
+  flex-shrink: 0;
   ${mixin.flex({ align: "center" })};
   gap: 8px;
   padding: 12px 20px;
@@ -294,9 +305,9 @@ export const Chip = styled.li`
   }
 `;
 
-// 하단 버튼
 export const Footer = styled.div`
   width: 100%;
+  flex-shrink: 0;
   ${mixin.flex({ align: "center" })};
   gap: 8px;
   padding: 8px 20px;
@@ -309,23 +320,23 @@ export const Footer = styled.div`
 
 export const CancelBtn = styled.button`
   flex-shrink: 0;
-  min-width: 96px;
-  height: 52px;
-  font-size: 15px;
+  min-width: 84px;
+  height: 44px;
+  font-size: 14px;
   color: ${({ theme }) => theme.colors.gray700};
   background: ${({ theme }) => theme.colors.gray100};
 
   @media ${({ theme }) => theme.media.smMax} {
-    min-width: ${mixin.pxToVw("96")};
-    height: ${mixin.pxToVw("52")};
-    font-size: ${mixin.pxToVw("15")};
+    min-width: ${mixin.pxToVw("84")};
+    height: ${mixin.pxToVw("44")};
+    font-size: ${mixin.pxToVw("14")};
   }
 `;
 
 export const SubmitBtn = styled.button`
   flex: 1;
-  height: 52px;
-  font-size: 15px;
+  height: 44px;
+  font-size: 14px;
   font-weight: 500;
   color: #fff;
   background: ${({ theme }) => theme.colors.primary};
@@ -336,8 +347,8 @@ export const SubmitBtn = styled.button`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    height: ${mixin.pxToVw("52")};
-    font-size: ${mixin.pxToVw("15")};
+    height: ${mixin.pxToVw("44")};
+    font-size: ${mixin.pxToVw("14")};
   }
 `;
 

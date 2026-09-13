@@ -2,7 +2,7 @@ import { useEffect, RefObject } from "react";
 
 /**
  * 특정 요소 외부 클릭을 감지하는 훅
- * 모달, 드롭다운, 팝업 등을 닫을 때 유용합니다
+ * 모달, 드롭다운, 팝업 등을 닫을 때 유용함
  *
  * @param ref - 감지할 요소의 ref 객체
  * @param callback - 외부 클릭 시 실행할 콜백 함수

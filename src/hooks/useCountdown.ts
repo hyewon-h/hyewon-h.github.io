@@ -13,7 +13,7 @@ interface UseCountdownOptions {
 
 /**
  * 목표 시각까지 남은 시간을 1초마다 갱신하는 카운트다운 훅
- * 타임세일, 이벤트 마감, 쿠폰 만료 표시 등에 사용합니다
+ * 타임세일, 이벤트 마감, 쿠폰 만료 표시 등에 사용함
  *
  * @param targetDate - 종료 시각 (Date, timestamp, ISO 문자열)
  * @param options.interval - 갱신 주기 (기본: 1000ms)

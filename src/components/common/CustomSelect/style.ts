@@ -1,5 +1,5 @@
 import styled from "styled-components";
-// SVGR: 크기/색상을 CSS로 제어하기 위해 raw 컴포넌트로 가져온다
+// SVGR: 크기/색상을 CSS로 제어하기 위해 raw 컴포넌트로 가져옴
 import { ReactComponent as ArrowBottomSvg } from "@/components/common/svg/icon/icon_arrow_bottom_01.svg";
 import { mixin } from "@/styles/index";
 

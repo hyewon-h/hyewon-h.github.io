@@ -8,7 +8,7 @@ export interface IProps {
   perView?: number;
   /** 아이템 간 간격(px) (column-gap) */
   colGap?: number;
-  /** @deprecated colGap을 사용하세요. colGap이 없을 때만 적용됩니다 */
+  /** @deprecated colGap이 없을 때만 적용됨 */
   gap?: number;
   /** 줄 간 간격(px) (row-gap) */
   rowGap?: number;
@@ -76,7 +76,7 @@ const ItemsScrollBar = forwardRef<HTMLDivElement, IProps>(
   ) => {
     const scrollRef = useRef<HTMLDivElement>(null);
 
-    // 내부 스크롤 제어용 ref와 외부로 넘길 ref를 함께 채운다
+    // 내부 스크롤 제어용 ref와 외부로 넘길 ref를 함께 채움
     const mergedRef = (node: HTMLDivElement) => {
       (scrollRef as React.MutableRefObject<HTMLDivElement | null>).current =
         node;
@@ -111,7 +111,8 @@ const ItemsScrollBar = forwardRef<HTMLDivElement, IProps>(
           ? (container.children[0] as HTMLElement)
           : container;
         const item = itemParent?.children[selectedIndex] as
-          HTMLElement | undefined;
+          | HTMLElement
+          | undefined;
         if (!item) return;
         const scrollLeft =
           scrollAlign === "center"

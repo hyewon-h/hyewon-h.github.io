@@ -71,7 +71,7 @@ const ensureMounted = () => {
   const container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-  // 앱의 ThemeProvider 트리 밖에 별도로 마운트되는 루트이므로 theme을 직접 주입한다
+  // 앱의 ThemeProvider 트리 밖에 별도로 마운트되는 루트이므로 theme을 직접 주입함
   root.render(
     <ThemeProvider theme={theme}>
       <ToastViewport />

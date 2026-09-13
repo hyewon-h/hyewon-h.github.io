@@ -18,7 +18,7 @@ export const CardBannerSwiperType = styled.div`
 
     .video,
     .area-poster {
-      background-color: transparent;
+      background: transparent;
     }
 
     &.swiper-slide-active ~ .swiper-slide {
@@ -171,7 +171,7 @@ export const CardBannerSwiperType = styled.div`
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.4);
+        background: rgba(0, 0, 0, 0.4);
         /* transition: background-color 0.3s ease; */
       }
 
@@ -196,7 +196,7 @@ export const CardBannerSwiperType = styled.div`
       &.swiper-slide-active {
         .img:after,
         .video:after {
-          background-color: rgba(0, 0, 0, 0);
+          background: rgba(0, 0, 0, 0);
         }
 
         .textBox:after {
@@ -234,7 +234,7 @@ export const CardBannerSwiperType = styled.div`
     /* 1세트에 아이템이 부족인 경우 대응 */
     /* .swiper:has(.extra-item) {
       .swiper-slide {
-        background-color: #fff;
+        background: #fff;
         z-index: 0;
 
         .extra-item {

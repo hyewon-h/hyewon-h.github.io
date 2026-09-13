@@ -1,5 +1,5 @@
 import { memo, useState } from "react";
-// SVGR: 크기/색상을 CSS로 제어하기 위해 raw 컴포넌트로 가져온다
+// SVGR: 크기/색상을 CSS로 제어하기 위해 raw 컴포넌트로 가져옴
 import { ReactComponent as StarSvg } from "@/components/common/svg/icon/icon_star.svg";
 import * as S from "./style";
 

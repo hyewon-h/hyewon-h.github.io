@@ -94,11 +94,22 @@ interface IProps {
   onClose: () => void;
   /** 적용 (선택된 필터 전달) */
   onApply?: (selected: Selected) => void;
-  /** 모달 크기 */
+  /** 모달 크기 (type이 "modal"일 때만 적용) */
   size?: "small" | "medium" | "large" | "fullscreen";
+  /** 모달 형태: "modal"(중앙) | "drawer"(가장자리 슬라이드) */
+  type?: "modal" | "drawer";
+  /** drawer일 때 슬라이드 방향 */
+  placement?: "left" | "right" | "bottom";
 }
 
-const FilterModal = ({ isOpen, onClose, onApply, size = "medium" }: IProps) => {
+const FilterModal = ({
+  isOpen,
+  onClose,
+  onApply,
+  size = "medium",
+  type = "modal",
+  placement = "bottom",
+}: IProps) => {
   const [selected, setSelected] = useState<Selected>(initialSelected);
 
   const isPriceChanged =
@@ -296,10 +307,14 @@ const FilterModal = ({ isOpen, onClose, onApply, size = "medium" }: IProps) => {
       onClose={onClose}
       title="필터"
       size={size}
+      type={type}
+      placement={placement}
       noPadding
     >
       <S.FilterModal>
-        <Tabs tabs={tabs} />
+        <S.ScrollArea>
+          <Tabs tabs={tabs} />
+        </S.ScrollArea>
 
         {chips.length > 0 && (
           <S.ChipBar>

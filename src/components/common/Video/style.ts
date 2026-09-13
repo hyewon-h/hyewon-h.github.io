@@ -1,5 +1,5 @@
-import styled, { css } from 'styled-components';
-import { mixin } from '@/styles/index';
+import styled, { css } from "styled-components";
+import { mixin } from "@/styles/index";
 
 interface IProps {
   $width?: string | number | undefined;
@@ -14,42 +14,42 @@ export const Box = styled.div<IProps>`
   width: 100%;
 
   border-radius: ${({ $borderRadius }) =>
-    typeof $borderRadius === 'number'
+    typeof $borderRadius === "number"
       ? `${mixin.pxToVw(String($borderRadius))}`
       : $borderRadius};
 
-  ${props => {
+  ${(props) => {
     if (
       props.$responsive &&
-      typeof props.$width === 'number' &&
-      typeof props.$height === 'number'
+      typeof props.$width === "number" &&
+      typeof props.$height === "number"
     ) {
       return css`
         padding-bottom: ${(props.$height / props.$width) * 100}%;
       `;
     }
     return css`
-      width: ${typeof props.$width === 'number'
+      width: ${typeof props.$width === "number"
         ? `${mixin.pxToVw(String(props.$width))}`
         : props.$width};
-      height: ${typeof props.$height === 'number'
+      height: ${typeof props.$height === "number"
         ? `${mixin.pxToVw(String(props.$height))}`
         : props.$height};
 
       @media ${({ theme }) => theme.media.smMax} {
-        width: ${typeof props.$width === 'number'
+        width: ${typeof props.$width === "number"
           ? `${mixin.pxToVw(String(props.$width))}`
           : props.$width};
-        height: ${typeof props.$height === 'number'
+        height: ${typeof props.$height === "number"
           ? `${mixin.pxToVw(String(props.$height))}`
           : props.$height};
       }
 
       @media ${({ theme }) => theme.media.pc} {
-        width: ${typeof props.$width === 'number'
+        width: ${typeof props.$width === "number"
           ? `${props.$width}px`
           : props.$width};
-        height: ${typeof props.$height === 'number'
+        height: ${typeof props.$height === "number"
           ? `${props.$height}px`
           : props.$height};
       }
@@ -94,14 +94,14 @@ export const Box = styled.div<IProps>`
 
   @media ${({ theme }) => theme.media.smMax} {
     border-radius: ${({ $borderRadius }) =>
-      typeof $borderRadius === 'number'
+      typeof $borderRadius === "number"
         ? `${mixin.pxToVw(String($borderRadius))}`
         : $borderRadius};
   }
 
   @media ${({ theme }) => theme.media.pc} {
     border-radius: ${({ $borderRadius }) =>
-      typeof $borderRadius === 'number' ? `${$borderRadius}px` : $borderRadius};
+      typeof $borderRadius === "number" ? `${$borderRadius}px` : $borderRadius};
   }
 `;
 
@@ -113,7 +113,7 @@ export const Video = styled.video`
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  background-color: #f6f6f6;
+  background: #f6f6f6;
 
   &::-webkit-media-controls {
     display: none !important;

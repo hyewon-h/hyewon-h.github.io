@@ -6,7 +6,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
   display: flex;
   flex-direction: column;
   width: 100%;
-  background: ${({ theme }) => theme.colors.white};
+  background: #fff;
   cursor: ${({ $clickable }) => ($clickable ? "pointer" : "default")};
 
   .area-thumb {
@@ -41,7 +41,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
     font-size: 11px;
     font-weight: 600;
     line-height: 1;
-    color: ${({ theme }) => theme.colors.white};
+    color: #fff;
   }
 
   @media ${({ theme }) => theme.media.smMax} {
@@ -82,7 +82,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
     }
 
     svg path {
-      stroke: ${({ theme }) => theme.colors.white};
+      stroke: #fff;
       stroke-width: 1.8;
       transition: fill 0.15s ease;
     }
