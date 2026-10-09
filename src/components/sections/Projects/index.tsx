@@ -262,7 +262,11 @@ const Projects = () => {
   return (
     <S.ProjectsSection id="projects">
       <S.ProjectsInner>
-        <SectionTitle label="Projects" title="프로젝트" />
+        <SectionTitle
+          className="section-title"
+          label="Projects"
+          title="프로젝트"
+        />
 
         <S.TabBar>
           <S.TabButton

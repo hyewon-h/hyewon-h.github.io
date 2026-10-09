@@ -3,15 +3,28 @@ import { mixin } from "@/styles/index";
 
 export const ProjectsSection = styled.section`
   min-height: 100vh;
-  padding: 72px 20px;
-  background: ${({ theme }) => theme.colors.surface};
+  padding: 72px 0;
+  // background: ${({ theme }) => theme.colors.surface};
+  background: #fff;
+
+  .section-title {
+    padding: 0 20px;
+  }
 
   @media ${({ theme }) => theme.media.smMax} {
-    padding: ${mixin.pxToVw("72 20")};
+    padding: ${mixin.pxToVw("72 0")};
+
+    .section-title {
+      padding: ${mixin.pxToVw("0 20")};
+    }
   }
 
   @media ${({ theme }) => theme.media.pc} {
     padding: 120px 0;
+
+    .section-title {
+      padding: 0;
+    }
   }
 `;
 
@@ -74,7 +87,7 @@ export const ArchiveHorizontalScrollWrap = styled.div`
 export const PortfolioGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
+  gap: 20px 1px;
 
   @media ${({ theme }) => theme.media.pc} {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- 토스트1 (가장 오래된 알림) -->
+  <rect x="626" y="448" width="360" height="70" rx="10" fill="#000000" opacity="0.12" />
+  <rect x="620" y="440" width="360" height="70" rx="10" fill="#111827" />
+  <rect x="648" y="466" width="272" height="18" rx="4" fill="#FFFFFF" />
+  <line x1="940" y1="467" x2="956" y2="483" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+  <line x1="956" y1="467" x2="940" y2="483" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+
+  <!-- 토스트2 -->
+  <rect x="616" y="538" width="380" height="70" rx="10" fill="#000000" opacity="0.12" />
+  <rect x="610" y="530" width="380" height="70" rx="10" fill="#111827" />
+  <rect x="638" y="556" width="292" height="18" rx="4" fill="#FFFFFF" />
+  <line x1="950" y1="557" x2="966" y2="573" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+  <line x1="966" y1="557" x2="950" y2="573" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+
+  <!-- 토스트3 (가장 최근 알림, 화면 하단에 가장 가까움) -->
+  <rect x="596" y="628" width="420" height="70" rx="10" fill="#000000" opacity="0.12" />
+  <rect x="590" y="620" width="420" height="70" rx="10" fill="#111827" />
+  <rect x="618" y="646" width="332" height="18" rx="4" fill="#FFFFFF" />
+  <line x1="970" y1="647" x2="986" y2="663" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+  <line x1="986" y1="647" x2="970" y2="663" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+</svg>

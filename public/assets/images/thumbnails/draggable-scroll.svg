@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- 가로로 나열된 아이템 (양 끝으로 넘쳐서 스크롤됨을 암시) -->
+  <rect x="-100" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="-40" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="92" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="152" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="284" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="344" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="476" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="536" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="668" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="728" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="860" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="920" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="1052" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="1112" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="1244" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="1304" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <rect x="1436" y="350" width="180" height="200" rx="8" fill="#E5E7EB" />
+  <rect x="1496" y="442" width="60" height="16" rx="4" fill="#9CA3AF" />
+
+  <!-- 드래그 스크롤 배지: 마우스로 눌러 끄는 동작을 양방향 화살표로 표현 -->
+  <circle cx="800" cy="450" r="90" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+  <line x1="730" y1="450" x2="870" y2="450" stroke="#B32576" stroke-width="6" stroke-linecap="round" />
+  <polyline points="750,432 730,450 750,468" fill="none" stroke="#B32576" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="850,432 870,450 850,468" fill="none" stroke="#B32576" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

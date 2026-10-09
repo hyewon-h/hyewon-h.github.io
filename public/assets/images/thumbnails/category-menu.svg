@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- bg: gray50 -->
+  <rect width="1600" height="900" fill="#F9FAFB" />
+
+  <!-- 메뉴바 (전체 폭을 가로지르는 가로 스크롤 카테고리 목록) -->
+  <rect x="0" y="400" width="1600" height="100" fill="#FFFFFF" />
+
+  <!-- 카테고리 아이템 (전체: 활성/primary, 나머지: 비활성) -->
+  <rect x="-212" y="436" width="90" height="28" rx="4" fill="#B32576" />
+  <rect x="-94" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="64" y="436" width="90" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="182" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="340" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="498" y="436" width="90" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="616" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="774" y="436" width="90" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="892" y="436" width="90" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="1010" y="436" width="170" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="1208" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="1366" y="436" width="170" height="28" rx="4" fill="#D1D5DB" />
+  <rect x="1564" y="436" width="130" height="28" rx="4" fill="#D1D5DB" />
+
+  <!-- 펼침 버튼: 흰색 그라데이션으로 떠 보이게 + 아래 화살표 -->
+  <defs>
+    <linearGradient id="foldFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+  <rect x="1400" y="400" width="60" height="100" fill="url(#foldFade)" />
+  <rect x="1460" y="400" width="140" height="100" fill="#FFFFFF" />
+  <polyline points="1500,436 1530,464 1560,436" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

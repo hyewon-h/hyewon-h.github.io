@@ -66,17 +66,16 @@ export const ProjectTag = styled.span`
   flex-shrink: 0;
   ${mixin.flex({ display: "inline-flex", align: "center" })};
   height: 22px;
+  font-weight: 600;
+  font-size: 11px;
   padding: 0 8px;
   background: ${({ theme }) => theme.colors.gray900};
   color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
 
   @media ${({ theme }) => theme.media.smMax} {
     height: ${mixin.pxToVw("22")};
-    padding: ${mixin.pxToVw("0 8")};
     font-size: ${mixin.pxToVw("11")};
+    padding: ${mixin.pxToVw("0 8")};
   }
 `;
 
@@ -113,28 +112,29 @@ export const ProjectMeta = styled.div`
 `;
 
 export const ProjectTitle = styled.h3`
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 130%;
   color: ${({ theme }) => theme.colors.gray900};
   ${mixin.ellipsis(1)};
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("17")};
+    font-size: ${mixin.pxToVw("14")};
   }
 `;
 
 export const ProjectDesc = styled.p`
-  font-size: 14px;
-  line-height: 170%;
+  min-height: 95px;
+  font-size: 12px;
+  line-height: 150%;
   color: ${({ theme }) => theme.colors.gray600};
   ${mixin.ellipsis(4)};
 
   @media ${({ theme }) => theme.media.smMax} {
-    font-size: ${mixin.pxToVw("14")};
+    min-height: ${mixin.pxToVw("95")};
+    font-size: ${mixin.pxToVw("12")};
   }
 
   @media ${({ theme }) => theme.media.pc} {
-    min-height: 95px;
   }
 `;

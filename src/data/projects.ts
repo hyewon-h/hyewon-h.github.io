@@ -2,9 +2,6 @@ import { Project } from "./types";
 
 const ASSETS = `${process.env.PUBLIC_URL}/assets/images`;
 
-// 프로젝트 카드 썸네일: 실제 캡쳐 이미지로 교체 전까지 사용하는 임시 더미
-const THUMBNAIL_PLACEHOLDER = `${ASSETS}/thumbnail-placeholder.svg`;
-
 // 회사 작업은 workProjects.ts 참고
 export const projects: Project[] = [
   {
@@ -12,7 +9,7 @@ export const projects: Project[] = [
     title: "메인 비주얼 배너",
     description:
       "이미지와 영상을 함께 구성하고, 영상 재생 상태에 따라 자동 슬라이드 동작을 제어하는 메인 배너",
-    tags: ["Swiper", "Video Slide"],
+    tags: ["Autoplay", "Video"],
     thumbnailUrl: `${ASSETS}/thumbnails/main-visual.svg`,
     thumbnailUrlMobile: `${ASSETS}/thumbnails/main-visual-mobile.svg`,
     componentName: "MainVisualBnrList",
@@ -57,7 +54,7 @@ function endedVideo() {
     title: "쇼케이스 배너",
     description:
       "배너 안에 상품 목록을 중첩해서 보여주고, 상품을 넘기는 동안에는 배너가 함께 넘어가지 않도록 만든 쇼케이스 배너",
-    tags: ["Swiper", "Nested Carousel"],
+    tags: ["Nested", "Lock"],
     thumbnailUrl: `${ASSETS}/thumbnails/showcase-banner.svg`,
     thumbnailUrlMobile: `${ASSETS}/thumbnails/showcase-banner-mobile.svg`,
     componentName: "ShowcaseBannerList",
@@ -107,7 +104,7 @@ const handleSlideChange = (swiper) => {
     title: "커머스 필터 모달",
     description:
       "카테고리·색상·가격·혜택·브랜드 조건을 한 화면에서 선택하고, 선택 조건과 결과 수를 함께 확인할 수 있는 필터 UI",
-    tags: ["Filter Modal", "Dual Range Slider"],
+    tags: ["Filter", "Slider"],
     thumbnailUrl: `${ASSETS}/thumbnails/filter-modal.svg`,
     thumbnailUrlMobile: `${ASSETS}/thumbnails/filter-modal-mobile.svg`,
     componentName: "RangeSlider",
@@ -133,8 +130,8 @@ const handleHigh = (e) => {
     title: "상품 카드",
     description:
       "정가만 입력하면 할인율을 자동으로 계산해서 보여주고, 품절이나 찜 상태에 따라 카드 표시가 달라지는 상품 카드",
-    tags: ["Like Toggle", "Rating & Stepper"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Like", "Rating"],
+    thumbnailUrl: `${ASSETS}/thumbnails/product-card.svg`,
     componentName: "ProductItem",
     codeSnippet: `const hasDiscount = !!originPrice && originPrice > price;
 const discountRate = hasDiscount
@@ -182,8 +179,8 @@ const discountRate = hasDiscount
     title: "퀵메뉴 2줄 연동 스크롤",
     description:
       "두 줄의 가로 메뉴가 함께 스크롤되도록 연결하고, 두 줄의 길이 차이가 크면 서로 밀리지 않도록 보정한 퀵메뉴",
-    tags: ["Swiper", "Sync Scroll"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Dual Row", "Sync"],
+    thumbnailUrl: `${ASSETS}/thumbnails/quickmenu.svg`,
     componentName: "QuickMenuBar",
     codeSnippet: `// 두 줄의 콘텐츠 길이 차이가 100px 이상이면 저항값을 낮춰(0.02) 서로 밀리지 않게 보정
 const checkLengthDifference = () => {
@@ -224,8 +221,8 @@ const checkLengthDifference = () => {
     title: "카드형 배너 스와이퍼",
     description:
       "모바일에서는 카드가 겹치듯 넘어가고, 데스크톱에서는 화면 폭에 맞춰 카드 개수가 달라지는 배너 스와이퍼",
-    tags: ["Swiper", "Responsive Slide"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Stack", "Flex"],
+    thumbnailUrl: `${ASSETS}/thumbnails/card-banner-mobile.svg`,
     componentName: "CardBannerSwiperType",
     codeSnippet: `// 모바일: creative 효과로 카드가 겹쳐지듯 넘어가고, 5개 초과면 무한 루프
 const paramMo = {
@@ -285,8 +282,8 @@ const paramPc = {
     title: "상품 옵션 셀렉트",
     description:
       "옵션마다 배송 예정일과 추가 금액을 함께 보여주고, 품절 옵션은 재입고 알림 신청으로 이어지는 상품 옵션 셀렉트",
-    tags: ["Custom Select", "Restock Alert"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Select", "Restock"],
+    thumbnailUrl: `${ASSETS}/thumbnails/product-option-select.svg`,
     componentName: "CustomSelect",
     codeSnippet: `// 바깥 클릭 시 옵션 목록 닫기
 useEffect(() => {
@@ -335,8 +332,8 @@ const handleSelect = (opt) => {
     title: "GNB 검색창",
     description:
       "최근 검색어와 인기 검색어를 함께 보여주고, 바깥을 클릭하면 자동으로 닫히는 검색창",
-    tags: ["Click Outside", "Recent/Popular"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Outside", "Recent"],
+    thumbnailUrl: `${ASSETS}/thumbnails/gnb-search.svg`,
     componentName: "GnbSearch",
     codeSnippet: `// 바깥 클릭 시 드롭다운 닫기 (공통 훅으로 분리)
 useClickOutside(wrapRef, () => setOpen(false));
@@ -354,8 +351,8 @@ const addRecent = (word) => {
     title: "가로 스크롤 카테고리 메뉴",
     description:
       "가로 영역을 넘어가는 메뉴를 감지해, 콘텐츠가 많을 때만 전체 메뉴를 펼칠 수 있도록 구현",
-    tags: ["ResizeObserver", "Overflow Detect"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Resize", "Overflow"],
+    thumbnailUrl: `${ASSETS}/thumbnails/category-menu.svg`,
     componentName: "CategoryMenuBar",
     codeSnippet: `// 메뉴 폭이 컨테이너보다 넓어지면(스크롤 발생) 펼침 버튼 노출
 const checkOverflow = () => {
@@ -392,8 +389,8 @@ resizeObserver.observe(swiperEl);`,
     title: "해시태그 하이라이트 에디터",
     description:
       "입력하는 동안 해시태그만 실시간으로 강조해서 보여주고, 공백을 제외한 글자수로 길이를 제한하는 에디터",
-    tags: ["Hashtag Highlight", "Synced Overlay"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Hashtag", "Synced"],
+    thumbnailUrl: `${ASSETS}/thumbnails/hashtag-editor.svg`,
     componentName: "TextEditor",
     codeSnippet: `// 해시태그(#로 시작하는 단어)만 찾아 span으로 감싸 하이라이트
 const regex = /(^|\\s)(#[^\\s#]+(?:[^\\s]+)*)/g;
@@ -413,8 +410,8 @@ const handleScroll = () => {
     title: "토스트 알림",
     description:
       "화면 어디서든 호출해서 띄울 수 있고, 성공·실패·안내 같은 상태에 따라 다르게 표시되는 토스트 알림",
-    tags: ["useSyncExternalStore", "Imperative UI"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Store", "Imperative"],
+    thumbnailUrl: `${ASSETS}/thumbnails/toast.svg`,
     componentName: "Toast",
     codeSnippet: `// 모듈 스코프 상태를 useSyncExternalStore로 구독
 let toasts = [];
@@ -434,8 +431,8 @@ export const showToast = (message, options) => {
     title: "PC 드래그 가로 스크롤",
     description:
       "마우스로 눌러 끌면 가로로 스크롤되고, 짧게 누르고 뗀 클릭은 그대로 클릭으로 동작하도록 구분한 스크롤",
-    tags: ["Drag to Scroll", "Click/Drag 구분"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Drag", "Click/Drag"],
+    thumbnailUrl: `${ASSETS}/thumbnails/draggable-scroll.svg`,
     componentName: "DraggableScroller",
     codeSnippet: `// 이동 거리가 threshold를 넘어야 드래그로 판정 (그 전엔 클릭으로 인식)
 const DRAG_THRESHOLD_PX = 10;
@@ -457,8 +454,8 @@ const handleMouseMove = (e) => {
     title: "가로 스크롤 2줄 그리드",
     description:
       "아이템을 2줄로 나눠 배치하고, 화면에 다 담기지 않는 만큼은 가로로 스크롤해서 볼 수 있는 그리드",
-    tags: ["Scroll Snap", "2-Row Grid"],
-    thumbnailUrl: THUMBNAIL_PLACEHOLDER,
+    tags: ["Snap", "2-Row"],
+    thumbnailUrl: `${ASSETS}/thumbnails/scroll-grid-mobile.svg`,
     componentName: "ItemsScrollBar",
     codeSnippet: `// 아이템 배열을 줄 수(line)만큼 균등한 청크로 나눠, 각 줄을 가로 스크롤 그룹으로 묶음
 const chunkArray = (children, size) => {

@@ -4,9 +4,11 @@ import { mixin } from "@/styles/index";
 export const ProjectHistoryList = styled.div`
   ${mixin.flex({ direction: "column", align: "stretch" })};
   gap: 40px;
+  padding: 0 20px;
 
   @media ${({ theme }) => theme.media.smMax} {
     gap: ${mixin.pxToVw("40")};
+    padding: 0 ${mixin.pxToVw("20")};
   }
 
   @media ${({ theme }) => theme.media.pc} {

@@ -53,7 +53,7 @@ export const workProjects: WorkProject[] = [
       "Component Design",
       "CMS",
     ],
-    siteUrl: "https://display.wconcept.co.kr/rn/promotion/80",
+    siteUrl: "https://display.wconcept.co.kr/rn/promotion/112?gnbType=Y",
   },
 
   {
