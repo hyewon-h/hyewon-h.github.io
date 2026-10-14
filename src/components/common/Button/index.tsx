@@ -29,6 +29,8 @@ export interface IProps {
   ariaSelected?: boolean;
   /** aria-expanded */
   ariaExpanded?: boolean;
+  /** aria-pressed (토글 버튼 상태) */
+  ariaPressed?: boolean;
   /** 클릭 이벤트 핸들러 */
   onClick?: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   /** 마우스 진입 이벤트 핸들러 */
@@ -56,6 +58,7 @@ const Button = forwardRef<HTMLButtonElement, IProps>(
       ariaControls,
       ariaSelected,
       ariaExpanded,
+      ariaPressed,
       onClick,
       onMouseEnter,
       onMouseLeave,
@@ -80,6 +83,7 @@ const Button = forwardRef<HTMLButtonElement, IProps>(
         aria-controls={ariaControls}
         aria-selected={ariaSelected}
         aria-expanded={ariaExpanded}
+        aria-pressed={ariaPressed}
         {...(onClick !== undefined && { onClick })}
         {...(onMouseEnter !== undefined && { onMouseEnter })}
         {...(onMouseLeave !== undefined && { onMouseLeave })}

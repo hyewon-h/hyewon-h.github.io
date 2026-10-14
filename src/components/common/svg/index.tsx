@@ -28,6 +28,7 @@ import { ReactComponent as icon_check } from "./icon/icon_check.svg";
 import { ReactComponent as icon_clock } from "./icon/icon_clock.svg";
 import { ReactComponent as icon_refresh } from "./icon/icon_refresh.svg";
 import { ReactComponent as icon_search } from "./icon/icon_search.svg";
+import { ReactComponent as icon_shopping_bag } from "./icon/icon_shopping_bag.svg";
 import { ReactComponent as icon_x } from "./icon/icon_x.svg";
 import { ReactComponent as icon_copy } from "./icon/icon_copy.svg";
 import { ReactComponent as icon_play } from "./icon/icon_play.svg";
@@ -112,6 +113,9 @@ export const IconRefresh = styled(icon_refresh)`
   ${mixin.getSizeBox(20, 20)}
 `;
 export const IconSearch = styled(icon_search)`
+  ${mixin.getSizeBox(20, 20)}
+`;
+export const IconShoppingBag = styled(icon_shopping_bag)`
   ${mixin.getSizeBox(20, 20)}
 `;
 export const IconX = styled(icon_x)`

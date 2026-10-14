@@ -1,4 +1,5 @@
 import { Project } from "./types";
+import { lnbBrand, lnbCategories, lnbServices } from "./lnb";
 
 const ASSETS = `${process.env.PUBLIC_URL}/assets/images`;
 
@@ -138,13 +139,13 @@ const discountRate = hasDiscount
   ? Math.round(((originPrice - price) / originPrice) * 100)
   : 0;
 
-<button
-  className={classNameBind(["btn-like", liked ? "liked" : ""])}
-  aria-pressed={liked}
-  onClick={() => onToggleLike()}
->
-  <IconHeart />
-</button>`,
+<LikeBtn
+  active={liked}
+  onClick={(e) => {
+    e.stopPropagation(); // 카드 클릭으로 번지지 않게
+    onToggleLike();
+  }}
+/>`,
     detail: {
       type: "productShowcase",
       items: [
@@ -476,6 +477,66 @@ const chunkArray = (children, size) => {
     detail: {
       type: "itemsScrollBar",
       items: Array.from({ length: 10 }, (_, i) => `Item ${i + 1}`),
+    },
+  },
+  {
+    id: 14,
+    title: "카테고리 LNB",
+    description:
+      "2depth 스크롤에 맞춰 1depth가 따라오는 카테고리 탭과, 초성으로 브랜드를 찾는 브랜드 탭으로 구성된 모바일 LNB",
+    tags: ["Scroll Spy", "Chosung"],
+    thumbnailUrl: `${ASSETS}/thumbnails/lnb-mobile.svg`,
+    componentName: "LnbTemplate",
+    codeSnippet: `// 우측 2depth 스크롤 위치에 따라 좌측 1depth 활성 항목 동기화
+const onScroll = () => {
+  if (isScrollingByClick.current) return; // 1depth 클릭으로 이동 중에는 감지 중단
+
+  const { scrollTop, clientHeight, scrollHeight } = scrollEl;
+
+  // 바닥 도달 시 마지막 카테고리 활성 (뒤쪽 섹션은 기준선까지 못 올라옴)
+  if (scrollTop + clientHeight >= scrollHeight - BOTTOM_TOLERANCE) {
+    setActiveValue(lastCategory.value);
+    return;
+  }
+
+  // 섹션 상단이 기준선(스크롤 영역 상단 30% 지점)을 넘으면 활성 처리
+  const lineIndex = getSectionIndexAt(scrollTop + clientHeight * 0.3);
+
+  // 단, 상단에 붙은 섹션은 유지하고 이후에도 바로 다음 섹션까지만
+  // (기준선보다 짧은 섹션을 건너뛰지 않도록)
+  const topIndex = getSectionIndexAt(scrollTop + TOP_TOLERANCE);
+  const isTopAligned = sectionTop(topIndex) >= scrollTop - TOP_TOLERANCE;
+  const maxIndex = isTopAligned ? topIndex : topIndex + 1;
+
+  setActiveValue(categories[Math.min(lineIndex, maxIndex)].value);
+};
+
+// 클릭 이동 후에는 사용자가 직접 조작할 때 감지 재개
+["wheel", "touchstart", "pointerdown", "keydown"].forEach((event) =>
+  scrollEl.addEventListener(event, releaseClickScroll, { passive: true }),
+);
+
+// 브랜드 탭: 초성 검색 정규식 (예: "ㅎㄱ", "한ㄱ" → "한글")
+// 초성 글자는 그 초성으로 시작하는 완성형 음절 범위(588자)까지 함께 매칭
+const getHangulSearchRegex = (query) => {
+  const pattern = Array.from(query)
+    .map((char) => {
+      const choIdx = CHOSUNG_LIST.indexOf(char);
+      if (choIdx === -1) return escapeRegExp(char);
+
+      const start = (0xac00 + choIdx * 588).toString(16);
+      const end = (0xac00 + choIdx * 588 + 587).toString(16);
+      return \`[\${char}\\\\u\${start}-\\\\u\${end}]\`;
+    })
+    .join("");
+
+  return new RegExp(pattern, "i");
+};`,
+    detail: {
+      type: "lnb",
+      services: lnbServices,
+      categories: lnbCategories,
+      brand: lnbBrand,
     },
   },
 ];

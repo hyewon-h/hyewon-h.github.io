@@ -8,6 +8,8 @@ export interface IProps {
   $rowGap?: number;
   $marginT?: number;
   $marginB?: number;
+  $paddingT?: number;
+  $paddingB?: number;
   $line?: number;
   $snap?: boolean;
   $scrollAlign?: "left" | "center";
@@ -21,6 +23,8 @@ export const ItemsScrollBar = styled.div<IProps>`
   overscroll-behavior: contain auto;
   margin: ${({ $marginT = 0 }) => ($marginT / 375) * 100}vw 0
     ${({ $marginB = 0 }) => ($marginB / 375) * 100}vw;
+  padding-top: ${({ $paddingT = 0 }) => ($paddingT / 375) * 100}vw;
+  padding-bottom: ${({ $paddingB = 0 }) => ($paddingB / 375) * 100}vw;
 
   ${({ $line = 1, $rowGap = 24 }) =>
     $line !== 1 &&
@@ -76,7 +80,8 @@ export const ItemsScrollBar = styled.div<IProps>`
     flex-direction: column;
     column-gap: ${({ $gap = 5 }) => $gap}px;
     row-gap: ${({ $rowGap = 24 }) => $rowGap}px;
-    padding: 0 ${({ $offsetLR = 20 }) => $offsetLR}px;
+    padding-left: ${({ $offsetLR = 20 }) => $offsetLR}px;
+    padding-right: ${({ $offsetLR = 20 }) => $offsetLR}px;
 
     .inner-items-scrollBar {
       width: max-content;
@@ -93,6 +98,8 @@ export const ItemsScrollBar = styled.div<IProps>`
   @media ${({ theme }) => theme.media.sm} {
     margin: ${({ $marginT = 0 }) => $marginT}px 0
       ${({ $marginB = 0 }) => $marginB}px;
+    padding-top: ${({ $paddingT = 0 }) => $paddingT}px;
+    padding-bottom: ${({ $paddingB = 0 }) => $paddingB}px;
 
     &:not(.item-auto) > .item,
     &:not(.item-auto) .inner-items-scrollBar > .item {

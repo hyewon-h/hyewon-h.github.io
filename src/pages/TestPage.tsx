@@ -42,6 +42,10 @@ import Rating from "@/components/sections/Projects/components/controls/Rating";
 import SelectedOptionList, {
   SelectedOptionItem,
 } from "@/components/sections/Projects/components/lists/SelectedOptionList";
+import LnbTemplate from "@/components/sections/Projects/components/templates/LnbTemplate";
+import DesignerTemplate from "@/components/sections/Projects/components/templates/DesignerTemplate";
+import { type LnbTab } from "@/components/sections/Projects/components/menus/LnbHeader";
+import { lnbBrand, lnbCategories, lnbServices } from "@/data/lnb";
 import { showToast } from "@/components/common/Toast";
 import { isDesktop } from "react-device-detect";
 
@@ -293,6 +297,9 @@ const TestPage = () => {
   ]);
   // QuantityStepper
   const [quantity, setQuantity] = useState(1);
+  // LNB 카테고리/브랜드 탭
+  const [lnbTab, setLnbTab] = useState<LnbTab>("category");
+
   // Rating
   const [rating, setRating] = useState(3);
   const [halfRating, setHalfRating] = useState(3.5);
@@ -728,6 +735,31 @@ const TestPage = () => {
         <p style={{ marginTop: 12, fontSize: 14, color: "#666" }}>
           두 줄이 Controller로 연동되어 함께 스크롤됩니다 · 줄 간 길이 차이가
           100px 이상이면 저항값이 0.02로 낮아집니다
+        </p>
+      </TestSection>
+      <TestSection>
+        <h2>LnbTemplate / DesignerTemplate (모바일 카테고리·브랜드 LNB)</h2>
+        <MobileFrame>
+          {lnbTab === "category" ? (
+            <LnbTemplate
+              services={lnbServices}
+              categories={lnbCategories}
+              onClickItem={(value) => showToast(`${value} 클릭`)}
+              onChangeTab={setLnbTab}
+            />
+          ) : (
+            <DesignerTemplate
+              {...lnbBrand}
+              onClickItem={(value) => showToast(`${value} 클릭`)}
+              onChangeTab={setLnbTab}
+            />
+          )}
+        </MobileFrame>
+        <p style={{ marginTop: 12, fontSize: 14, color: "#666" }}>
+          카테고리: 우측 2depth를 스크롤하면 좌측 1depth 활성 항목이 따라
+          바뀌고, 1depth를 누르면 해당 섹션으로 이동 · 브랜드: 초성 검색(예:
+          ㄴㅂ), 마이하트 필터, 정렬 바텀시트 · 헤더 탭으로 전환 · 높이는 부모가
+          정해줘야 해서 375x667 프레임 안에 넣음
         </p>
       </TestSection>
       <TestSection>
@@ -1188,6 +1220,16 @@ const SelectModeGrid = styled.div`
   @media ${({ theme }) => theme.media.md} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+`;
+
+// 부모 높이를 채우는 모바일 화면 데모용 휴대폰 화면 크기 프레임
+const MobileFrame = styled.div`
+  position: relative;
+  width: 100%;
+  max-width: 375px;
+  height: 667px;
+  border: 1px solid #ececf0;
+  overflow: hidden;
 `;
 
 const NextElementBox = styled.div`

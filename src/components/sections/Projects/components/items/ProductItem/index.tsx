@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import Img from "@/components/common/Img";
 import Tag from "@/components/common/Tag";
-import { IconHeart } from "@/components/common/svg";
+import LikeBtn from "@/components/sections/Projects/components/buttons/LikeBtn";
 import { classNameBind } from "@/utils/commonUtils";
 import * as S from "./style";
 
@@ -70,18 +70,13 @@ const ProductItem = ({
         )}
 
         {onToggleLike && (
-          <button
-            type="button"
-            className={classNameBind(["btn-like", liked ? "liked" : ""])}
-            aria-label={liked ? "찜 해제" : "찜하기"}
-            aria-pressed={liked}
+          <LikeBtn
+            active={liked}
             onClick={(e) => {
               e.stopPropagation();
               onToggleLike();
             }}
-          >
-            <IconHeart />
-          </button>
+          />
         )}
 
         <Img className="thumb" src={imgSrc} alt={name} />

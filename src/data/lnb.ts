@@ -1,0 +1,442 @@
+import {
+  ProjectLnbBrandData,
+  ProjectLnbCategory,
+  ProjectLnbDepth2,
+  ProjectLnbService,
+} from "./types";
+
+const ASSETS = `${process.env.PUBLIC_URL}/assets/images`;
+
+// 모바일 카테고리 LNB 데모 데이터 (기획 표 순서 기준 더미)
+
+export const lnbServices: ProjectLnbService[] = [
+  {
+    text: "더블더블데이",
+    value: "doubleday",
+    imgSrc: `${ASSETS}/hodu01.jpeg`,
+    dot: true,
+  },
+  { text: "기획전", value: "exhibition", imgSrc: `${ASSETS}/hodu02.jpeg` },
+  { text: "세일", value: "sale", imgSrc: `${ASSETS}/hodu03.jpeg` },
+  { text: "신상", value: "new", imgSrc: `${ASSETS}/hodu04.jpeg` },
+  { text: "라이브", value: "live", imgSrc: `${ASSETS}/hodu05.jpeg` },
+  { text: "스타일클립", value: "styleclip", imgSrc: `${ASSETS}/hodu06.jpeg` },
+  { text: "더블더블데이", value: "doubleday2", imgSrc: `${ASSETS}/hodu07.jpeg` },
+];
+
+const toDepth2 = (texts: string[]): ProjectLnbDepth2[] =>
+  texts.map((text) => ({ text, value: text }));
+
+const CATEGORY_DATA: ProjectLnbCategory[] = [
+  {
+    text: "의류",
+    value: "apparel",
+    imgSrc: `${ASSETS}/shiru01.jpeg`,
+    allPath: "/category/women/001",
+    depth2: toDepth2([
+      "랭킹",
+      "아우터",
+      "원피스",
+      "블라우스",
+      "셔츠",
+      "티셔츠",
+      "니트",
+      "스커트",
+      "팬츠",
+      "데님",
+      "라운지웨어",
+      "언더웨어",
+    ]),
+    themes: [
+      { text: "디자이너관", value: "designer", imgSrc: `${ASSETS}/hodu08.jpeg` },
+      { text: "캐주얼관", value: "casual", imgSrc: `${ASSETS}/hodu09.jpeg` },
+      { text: "아울렛관", value: "outlet", imgSrc: `${ASSETS}/hodu10.jpeg` },
+    ],
+  },
+  {
+    text: "가방",
+    value: "bag",
+    imgSrc: `${ASSETS}/shiru02.jpeg`,
+    allPath: "/category/women/004",
+    depth2: toDepth2([
+      "랭킹",
+      "숄더백",
+      "에코/캔버스백",
+      "크로스백",
+      "토트백",
+      "클러치",
+      "백팩",
+      "지갑",
+      "백액세서리",
+      "기타가방",
+    ]),
+  },
+  {
+    text: "신발",
+    value: "shoes",
+    imgSrc: `${ASSETS}/shiru03.jpeg`,
+    allPath: "/category/women/002",
+    depth2: toDepth2([
+      "랭킹",
+      "스니커즈",
+      "로퍼",
+      "플랫슈즈",
+      "펌프스",
+      "샌들",
+      "뮬/슬리퍼",
+      "부츠",
+      "시즈널슈즈",
+      "슈즈액세서리",
+    ]),
+  },
+  {
+    text: "액세서리",
+    value: "accessories",
+    imgSrc: `${ASSETS}/shiru04.jpeg`,
+    allPath: "/category/women/003",
+    depth2: toDepth2([
+      "랭킹",
+      "주얼리",
+      "헤어액세서리",
+      "14k골드",
+      "모자",
+      "시계",
+      "스카프/머플러",
+      "아이웨어",
+      "패션액세서리",
+    ]),
+  },
+  {
+    text: "스포츠/액티브",
+    value: "sports",
+    imgSrc: `${ASSETS}/shiru05.jpeg`,
+    allPath: "/category/sports",
+    depth2: toDepth2([
+      "랭킹",
+      "신발",
+      "아우터",
+      "상의",
+      "하의",
+      "수영복/비치웨어",
+      "원피스/스커트",
+      "잡화",
+    ]),
+  },
+  {
+    text: "뷰티",
+    value: "beauty",
+    imgSrc: `${ASSETS}/shiru06.jpeg`,
+    allPath: "/category/beauty",
+    dot: true,
+    depth2: [
+      { text: "랭킹", value: "랭킹" },
+      { text: "스킨케어", value: "스킨케어" },
+      { text: "메이크업", value: "메이크업", badgeText: "최근" },
+      { text: "헤어&바디", value: "헤어&바디" },
+      { text: "센트", value: "센트" },
+      { text: "맨뷰티", value: "맨뷰티" },
+      { text: "이너뷰티", value: "이너뷰티" },
+      { text: "디바이스", value: "디바이스" },
+      { text: "뷰티툴", value: "뷰티툴" },
+    ],
+    themes: [
+      { text: "시코르", value: "chicor", imgSrc: `${ASSETS}/hodu11.jpeg` },
+      { text: "SSG 뷰티", value: "ssgbeauty", imgSrc: `${ASSETS}/hodu12.jpeg` },
+    ],
+  },
+  {
+    text: "가구/인테리어",
+    value: "interior",
+    imgSrc: `${ASSETS}/shiru07.jpeg`,
+    allPath: "/category/life/012",
+    dot: true,
+    depth2: toDepth2([
+      "랭킹",
+      "가구/수납",
+      "침구",
+      "홈패브릭",
+      "홈데코",
+      "조명",
+    ]),
+  },
+  {
+    text: "주방",
+    value: "kitchen",
+    imgSrc: `${ASSETS}/shiru08.jpeg`,
+    allPath: "/category/life/013",
+    depth2: toDepth2([
+      "랭킹",
+      "식기",
+      "수저/커트러리",
+      "컵/잔/텀블러",
+      "커피/티용품",
+      "주방수납/보관용기",
+      "냄비/팬/솥",
+      "조리도구",
+      "주방패브릭",
+      "기타키친소품",
+    ]),
+  },
+  {
+    text: "생활",
+    value: "living",
+    imgSrc: `${ASSETS}/shiru09.jpeg`,
+    allPath: "/category/life/014",
+    depth2: toDepth2([
+      "랭킹",
+      "정리용품",
+      "청소용품",
+      "세탁용품",
+      "욕실용품",
+      "생필품",
+      "우산/양산",
+      "반려동물",
+    ]),
+  },
+  {
+    text: "가전/디지털",
+    value: "digital",
+    imgSrc: `${ASSETS}/shiru10.jpeg`,
+    allPath: "/category/life/015",
+    depth2: toDepth2([
+      "랭킹",
+      "생활가전",
+      "계절가전",
+      "주방가전",
+      "PC/주변기기",
+      "디지털기기",
+      "모바일 액세서리",
+      "기기케이스/스트랩",
+    ]),
+  },
+  {
+    text: "트래블/컬쳐",
+    value: "travel",
+    imgSrc: `${ASSETS}/shiru11.jpeg`,
+    allPath: "/category/life/016",
+    depth2: toDepth2(["랭킹", "여행용품", "캠핑용품", "문구", "취미"]),
+  },
+  {
+    text: "푸드",
+    value: "food",
+    imgSrc: `${ASSETS}/shiru12.jpeg`,
+    allPath: "/category/food",
+    depth2: toDepth2([
+      "랭킹",
+      "이너뷰티/식단관리",
+      "건강식품",
+      "간편식/디저트",
+      "오일/소스/면",
+      "음료/주류",
+    ]),
+    themes: [
+      { text: "W페어링룸", value: "wpairing", imgSrc: `${ASSETS}/hodu05.jpeg` },
+    ],
+  },
+  {
+    text: "키즈",
+    value: "kids",
+    imgSrc: `${ASSETS}/shiru13.jpeg`,
+    allPath: "/category/kids",
+    depth2: toDepth2([
+      "랭킹",
+      "의류",
+      "신발",
+      "가방",
+      "액세서리",
+      "베이비",
+      "키즈 용품",
+    ]),
+  },
+  {
+    text: "남성",
+    value: "men",
+    imgSrc: `${ASSETS}/shiru14.jpeg`,
+    depth2: toDepth2([
+      "랭킹",
+      "의류",
+      "가방",
+      "신발",
+      "액세서리",
+      "해외브랜드",
+    ]),
+  },
+  {
+    text: "해외브랜드",
+    value: "global",
+    imgSrc: `${ASSETS}/shiru15.jpeg`,
+    allPath: "/category/women/005",
+    depth2: toDepth2([
+      "랭킹",
+      "의류",
+      "가방",
+      "신발",
+      "액세서리",
+      "키즈",
+      "라이프",
+    ]),
+    themes: [
+      {
+        text: "해외브랜드관",
+        value: "globalhall",
+        imgSrc: `${ASSETS}/hodu06.jpeg`,
+      },
+    ],
+  },
+];
+
+const RECENT_CATEGORY_VALUES = ["beauty", "interior"];
+
+// 최근 본 카테고리를 앞으로 끌어올린 실제 노출 순서
+export const lnbCategories: ProjectLnbCategory[] = [
+  ...RECENT_CATEGORY_VALUES.map((value) =>
+    CATEGORY_DATA.find((category) => category.value === value),
+  ).filter((category): category is ProjectLnbCategory => !!category),
+  ...CATEGORY_DATA.filter(
+    (category) => !RECENT_CATEGORY_VALUES.includes(category.value),
+  ),
+];
+
+// ===== 브랜드 탭 =====
+
+export const lnbBrand: ProjectLnbBrandData = {
+  filters: [
+    { text: "전체", value: "all" },
+    { text: "여성", value: "women" },
+    { text: "남성", value: "men" },
+    { text: "뷰티", value: "beauty" },
+    { text: "라이프", value: "life" },
+    { text: "스포츠/액티브", value: "sport" },
+    { text: "키즈", value: "kids" },
+  ],
+  sortOptions: [
+    { text: "인기순", value: "1", checked: true },
+    { text: "최근입점순", value: "2", checked: false },
+    { text: "가나다순", value: "3", checked: false },
+    { text: "ABC순", value: "4", checked: false },
+  ],
+  brands: [
+    {
+      imgSrc: `${ASSETS}/shiru16.jpeg`,
+      brandNameKo: "에이컨셉",
+      brandNameEn: "A CONCEPT",
+      myHeartItem: true,
+      value: "opt1",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru17.jpeg`,
+      brandNameKo: "어페이퍼컷",
+      brandNameEn: "A PAPER CUT",
+      myHeartItem: false,
+      value: "opt2",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru18.jpeg`,
+      brandNameKo: "에어로그래퍼 베인",
+      brandNameEn: "Eau de Chilsung et Salon de Nevaeh ",
+      tag: "단독",
+      myHeartItem: false,
+      value: "opt3",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru19.jpeg`,
+      brandNameKo: "알로스",
+      brandNameEn: "alors",
+      myHeartItem: false,
+      value: "opt4",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru20.jpeg`,
+      brandNameKo: "앤더슨 벨 포 우먼",
+      brandNameEn: "ANDERSSON BELL for WOMEN",
+      myHeartItem: true,
+      value: "opt5",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru21.jpeg`,
+      brandNameKo:
+        "노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오",
+      brandNameEn:
+        "NOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIO",
+      tag: "단독",
+      myHeartItem: true,
+      value: "opt6",
+    },
+    {
+      imgSrc: `${ASSETS}/hodu07.jpeg`,
+      brandNameKo: "노바스튜디오",
+      brandNameEn: "NOVA STUDIO",
+      tag: "단독",
+      myHeartItem: true,
+      value: "opt7",
+    },
+    {
+      imgSrc: `${ASSETS}/hodu08.jpeg`,
+      brandNameKo: "디어스토커",
+      brandNameEn: "DEARSTALKER",
+      myHeartItem: false,
+      value: "opt8",
+    },
+    {
+      imgSrc: `${ASSETS}/hodu09.jpeg`,
+      brandNameKo: "솔티페블",
+      brandNameEn: "SALTYPEBBLE ",
+      myHeartItem: false,
+      value: "opt9",
+    },
+    {
+      imgSrc: `${ASSETS}/hodu10.jpeg`,
+      brandNameKo: "노바스튜디오",
+      brandNameEn: "NOVA STUDIO",
+      myHeartItem: false,
+      value: "opt10",
+    },
+    {
+      imgSrc: `${ASSETS}/hodu11.jpeg`,
+      brandNameKo: "노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오",
+      brandNameEn: "NOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIO",
+      myHeartItem: true,
+      value: "opt11",
+    },
+    {
+      imgSrc: `${ASSETS}/shiru16.jpeg`,
+      brandNameKo:
+        "노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오노바스튜디오",
+      brandNameEn:
+        "NOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIONOVASTUDIO",
+      tag: "단독",
+      myHeartItem: true,
+      value: "opt12",
+    },
+  ],
+  risingBrands: [
+    {
+      title: "에잇데이즈어위크",
+      titleEn: "DAYS",
+      imgSrc: `${ASSETS}/shiru02.jpeg`,
+      myHeartItem: false,
+      value: "opt1",
+    },
+    {
+      title: "에잇데이즈어위크",
+      titleEn: "DAYS",
+      imgSrc: `${ASSETS}/shiru04.jpeg`,
+      myHeartItem: true,
+      value: "opt2",
+    },
+    {
+      title: "에잇데이즈어위크",
+      titleEn: "DAYS",
+      imgSrc: `${ASSETS}/shiru06.jpeg`,
+      myHeartItem: false,
+      value: "opt3",
+    },
+    {
+      title: "일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사",
+      titleEn: "ABCDEFGHIJKLMNABCDEFGHIJKLMNOPQRSTU",
+      imgSrc: `${ASSETS}/shiru08.jpeg`,
+      myHeartItem: false,
+      value: "opt4",
+    },
+  ],
+};

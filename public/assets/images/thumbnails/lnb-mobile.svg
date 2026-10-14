@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <!-- bg: gray50 (모바일 카드 비율 3:4) -->
+  <rect width="1200" height="1600" fill="#F9FAFB" />
+
+  <defs>
+    <clipPath id="lnbScreen">
+      <rect width="480" height="990" rx="24" />
+    </clipPath>
+  </defs>
+
+  <!-- 모바일 LNB 화면: 헤더 / 추천 서비스 / 좌측 1depth 고정 + 우측 2depth 스크롤 -->
+  <g transform="translate(240 120) scale(1.5)">
+    <g clip-path="url(#lnbScreen)">
+    <rect width="480" height="1000" fill="#FFFFFF" />
+    <!-- 헤더: 카테고리(활성)/브랜드 탭 + 검색/장바구니 -->
+    <rect x="26" y="24" width="90" height="18" rx="9.0" fill="#374151" />
+    <rect x="132" y="24" width="64" height="18" rx="9.0" fill="#D1D5DB" />
+    <circle cx="394" cy="31" r="8" fill="none" stroke="#6B7280" stroke-width="3" />
+    <line x1="400" y1="37" x2="406" y2="43" stroke="#6B7280" stroke-width="3" stroke-linecap="round" />
+    <rect x="437" y="24" width="18" height="19" rx="3" fill="none" stroke="#6B7280" stroke-width="3" />
+    <!-- 추천 서비스: 원형 썸네일 가로 스크롤 (마지막은 잘려서 더 있음을 암시) -->
+    <circle cx="57.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="35.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="135.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="113.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="213.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="191.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="291.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="269.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="369.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="347.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="447.5" cy="97" r="33" fill="#E5E7EB" />
+    <rect x="425.5" y="138" width="44" height="10" rx="5.0" fill="#D1D5DB" />
+    <circle cx="80" cy="74" r="7" fill="#FF3E5F" stroke="#FFFFFF" stroke-width="3" />
+    <rect x="0" y="168" width="480" height="1" fill="#E5E7EB" />
+    <!-- 좌측 1depth (고정) -->
+    <rect x="0" y="169" width="146" height="831" fill="#F4F4F4" />
+    <rect x="0" y="169" width="146" height="59" fill="#FFFFFF" />
+    <rect x="20" y="192.5" width="52" height="12" rx="6.0" fill="#B32576" />
+    <rect x="20" y="251.5" width="92" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="310.5" width="70" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="369.5" width="52" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="428.5" width="64" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="487.5" width="44" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="546.5" width="82" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="605.5" width="58" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="664.5" width="48" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="723.5" width="76" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="782.5" width="60" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="841.5" width="52" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="900.5" width="70" height="12" rx="6.0" fill="#C4C8CF" />
+    <rect x="20" y="959.5" width="44" height="12" rx="6.0" fill="#C4C8CF" />
+    <circle cx="79" cy="190" r="3" fill="#FE2626" />
+    <circle cx="119" cy="249" r="3" fill="#FE2626" />
+    <!-- 우측 2depth: 카테고리별 섹션 (세로 스크롤) -->
+    <rect x="161" y="184" width="56" height="56" rx="13" fill="#E5E7EB" />
+    <rect x="226" y="204" width="46" height="16" rx="8.0" fill="#374151" />
+    <polyline points="452,204 460.0,212.0 452,220" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="169" y="268.6" width="36" height="12" rx="6.0" fill="#6B7280" />
+    <rect x="319" y="268.6" width="56" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="312.1" width="56" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="231" y="311.1" width="26" height="14" rx="7" fill="#FFE8E8" />
+    <rect x="319" y="312.1" width="64" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="355.6" width="32" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="319" y="355.6" width="44" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="399.1" width="56" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="319" y="399.1" width="56" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="442.6" width="44" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="161" y="485.5" width="298" height="163" rx="3" fill="#F9F9F9" />
+    <rect x="174" y="500.5" width="60" height="13" rx="6.5" fill="#6B7280" />
+    <rect x="174" y="527.5" width="49" height="49" rx="5" fill="#E5E7EB" />
+    <rect x="232" y="546.0" width="64" height="12" rx="6.0" fill="#D1D5DB" />
+    <polyline points="438,544.5 445.0,551.5 438,558.5" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="174" y="586.5" width="49" height="49" rx="5" fill="#E5E7EB" />
+    <rect x="232" y="605.0" width="64" height="12" rx="6.0" fill="#D1D5DB" />
+    <polyline points="438,603.5 445.0,610.5 438,617.5" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="146" y="668.5" width="334" height="1" fill="#EEEEEE" />
+    <rect x="161" y="683.5" width="56" height="56" rx="13" fill="#E5E7EB" />
+    <rect x="226" y="703.5" width="92" height="16" rx="8.0" fill="#374151" />
+    <polyline points="452,703.5 460.0,711.5 452,719.5" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="169" y="768.1" width="36" height="12" rx="6.0" fill="#6B7280" />
+    <rect x="319" y="768.1" width="60" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="811.6" width="32" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="319" y="811.6" width="56" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="855.1" width="44" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="319" y="855.1" width="32" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="146" y="898.0" width="334" height="1" fill="#EEEEEE" />
+    <rect x="161" y="913.0" width="56" height="56" rx="13" fill="#E5E7EB" />
+    <rect x="226" y="933.0" width="32" height="16" rx="8.0" fill="#374151" />
+    <polyline points="452,933.0 460.0,941.0 452,949.0" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="169" y="997.6" width="36" height="12" rx="6.0" fill="#6B7280" />
+    <rect x="319" y="997.6" width="48" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="169" y="1041.1" width="52" height="12" rx="6.0" fill="#D1D5DB" />
+    <rect x="319" y="1041.1" width="60" height="12" rx="6.0" fill="#D1D5DB" />
+    </g>
+    <rect width="480" height="1030" rx="24" fill="none" stroke="#E5E7EB" stroke-width="2" />
+  </g>
+</svg>

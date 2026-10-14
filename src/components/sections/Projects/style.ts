@@ -305,3 +305,29 @@ export const ToastTriggerBtn = styled.button`
     font-size: ${mixin.pxToVw("13")};
   }
 `;
+
+// 모바일 화면 데모(페이지 단위 템플릿 등)를 휴대폰 화면 크기로 보여주는 프레임
+// - 모바일: 모달 패딩을 상쇄해 화면 폭 그대로 노출
+// - 태블릿/PC: 375x667 휴대폰 화면 크기로 가운데 배치
+// - 자식은 height: 100%로 프레임을 채우고, absolute 요소(바텀시트 등)는 프레임 기준으로 깔림
+export const MobileDemoFrame = styled.div`
+  position: relative;
+  height: 80dvh;
+  margin: 0 -20px;
+  border-top: 1px solid ${({ theme }) => theme.colors.gray200};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.gray200};
+  overflow: hidden;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    margin: ${mixin.pxToVw("0 -20")};
+  }
+
+  @media ${({ theme }) => theme.media.md} {
+    width: 375px;
+    height: 667px;
+    margin: 0 auto;
+    border: 1px solid ${({ theme }) => theme.colors.gray200};
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+`;

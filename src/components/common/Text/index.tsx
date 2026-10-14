@@ -12,6 +12,8 @@ export interface ITextProps {
   weight?: string | number;
   /** 줄 높이 */
   lineHeight?: string | number;
+  /** 자간 */
+  letterSpacing?: string | number;
   /** 텍스트 색상 */
   color?: string;
   /** 텍스트 정렬 */
@@ -44,6 +46,7 @@ const Text = forwardRef<HTMLElement, ITextProps>(
       size,
       weight,
       lineHeight,
+      letterSpacing,
       color,
       align,
       maxWidth,
@@ -75,6 +78,7 @@ const Text = forwardRef<HTMLElement, ITextProps>(
     if (size !== undefined) textProps.$size = size;
     if (weight !== undefined) textProps.$weight = weight;
     if (lineHeight !== undefined) textProps.$lineHeight = lineHeight;
+    if (letterSpacing !== undefined) textProps.$letterSpacing = letterSpacing;
     if (color !== undefined) textProps.$color = color;
     if (align !== undefined) textProps.$align = align;
     if (maxWidth !== undefined) textProps.$maxWidth = maxWidth;

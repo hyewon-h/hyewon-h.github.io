@@ -70,6 +70,77 @@ export interface ProjectCustomSelectOption {
   restockUrl?: string;
 }
 
+export interface ProjectLnbService {
+  text: string;
+  value: string;
+  imgSrc: string;
+  /** 우상단 뉴 뱃지 */
+  dot?: boolean;
+}
+
+export interface ProjectLnbDepth2 {
+  text: string;
+  value: string;
+  badgeText?: string;
+}
+
+export interface ProjectLnbTheme {
+  text: string;
+  value: string;
+  imgSrc: string;
+}
+
+export interface ProjectLnbCategory {
+  text: string;
+  value: string;
+  imgSrc: string;
+  /** 전체보기 경로 (없으면 전체보기 비활성) */
+  allPath?: string;
+  /** 1depth 뉴 뱃지 */
+  dot?: boolean;
+  depth2: ProjectLnbDepth2[];
+  /** 테마 전문관 */
+  themes?: ProjectLnbTheme[];
+}
+
+export interface ProjectBrandFilter {
+  text: string;
+  value: string;
+}
+
+export interface ProjectSortOption {
+  text: string;
+  value: string;
+  checked: boolean;
+}
+
+export interface ProjectBrand {
+  imgSrc: string;
+  brandNameKo: string;
+  brandNameEn: string;
+  /** 단독 등 태그 */
+  tag?: string;
+  /** 마이하트(찜) 여부 */
+  myHeartItem: boolean;
+  value: string;
+}
+
+export interface ProjectRisingBrand {
+  title: string;
+  titleEn: string;
+  imgSrc: string;
+  myHeartItem: boolean;
+  value: string;
+}
+
+/** LNB 브랜드 탭 데모 데이터 */
+export interface ProjectLnbBrandData {
+  filters: ProjectBrandFilter[];
+  sortOptions: ProjectSortOption[];
+  brands: ProjectBrand[];
+  risingBrands: ProjectRisingBrand[];
+}
+
 // Modal 안에 어떤 컴포넌트로 상세를 보여줄지: type으로 분기
 export type ProjectDetail =
   | {
@@ -125,6 +196,14 @@ export type ProjectDetail =
     }
   | {
       type: "toast";
+    }
+  | {
+      type: "lnb";
+      services: ProjectLnbService[];
+      /** 노출 순서대로 정렬된 카테고리 */
+      categories: ProjectLnbCategory[];
+      /** 헤더 브랜드 탭 */
+      brand: ProjectLnbBrandData;
     };
 
 export interface Project {

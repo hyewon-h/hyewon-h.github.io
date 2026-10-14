@@ -6,6 +6,9 @@ import {
   WorkProjectCategory,
   ProjectShowcaseProduct,
   ProjectCustomSelectOption,
+  ProjectLnbService,
+  ProjectLnbCategory,
+  ProjectLnbBrandData,
 } from "@/data/types";
 import SectionTitle from "@/components/sections/Projects/components/texts/SectionTitle";
 import Modal from "@/components/common/Modal";
@@ -35,6 +38,9 @@ import QuickMenuBtn from "@/components/sections/Projects/components/buttons/Quic
 import CategoryMenuBar from "@/components/sections/Projects/components/menus/CategoryMenuBar";
 import Rating from "@/components/sections/Projects/components/controls/Rating";
 import QuantityStepper from "@/components/sections/Projects/components/controls/QuantityStepper";
+import LnbTemplate from "@/components/sections/Projects/components/templates/LnbTemplate";
+import DesignerTemplate from "@/components/sections/Projects/components/templates/DesignerTemplate";
+import { type LnbTab } from "@/components/sections/Projects/components/menus/LnbHeader";
 import GnbSearch from "@/components/common/GnbSearch";
 import TextEditor from "@/components/common/TextEditor";
 import DraggableScroller from "@/components/common/DraggableScroller";
@@ -244,6 +250,33 @@ const CategoryMenuDemo = ({ items }: { items: string[] }) => {
         선택: {value} · 컨테이너보다 넓어지면 우측에 펼침 버튼이 나타납니다
       </S.CategoryMenuCaption>
     </S.CategoryMenuDemoWrap>
+  );
+};
+
+// lnb 데모: 헤더 탭으로 카테고리(LnbTemplate) ↔ 브랜드(DesignerTemplate) 전환
+const LnbDemo = ({
+  services,
+  categories,
+  brand,
+}: {
+  services: ProjectLnbService[];
+  categories: ProjectLnbCategory[];
+  brand: ProjectLnbBrandData;
+}) => {
+  const [tab, setTab] = useState<LnbTab>("category");
+
+  return (
+    <S.MobileDemoFrame>
+      {tab === "category" ? (
+        <LnbTemplate
+          services={services}
+          categories={categories}
+          onChangeTab={setTab}
+        />
+      ) : (
+        <DesignerTemplate {...brand} onChangeTab={setTab} />
+      )}
+    </S.MobileDemoFrame>
   );
 };
 
@@ -512,6 +545,14 @@ const Projects = () => {
                 수동 닫기
               </S.ToastTriggerBtn>
             </S.ToastTriggerRow>
+          )}
+
+          {openProject.detail.type === "lnb" && (
+            <LnbDemo
+              services={openProject.detail.services}
+              categories={openProject.detail.categories}
+              brand={openProject.detail.brand}
+            />
           )}
 
           <ViewCodeSection code={openProject.codeSnippet} />

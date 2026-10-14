@@ -18,6 +18,10 @@ export interface IProps {
   marginT?: number;
   /** 하단 여백(px) */
   marginB?: number;
+  /** 상단 안쪽 여백(px) */
+  paddingT?: number;
+  /** 하단 안쪽 여백(px) */
+  paddingB?: number;
   /** 보이는 줄 개수 */
   line?: number;
   /** 스크롤 스냅 활성화 */
@@ -43,6 +47,7 @@ export interface IProps {
  * - rowGap: 줄 간 간격(px, row-gap)
  * - offsetLR: 좌우 여백(px)
  * - marginT / marginB: 상하 여백(px)
+ * - paddingT / paddingB: 상하 안쪽 여백(px)
  * - line: 보이는 줄 개수
  * - snap: 스크롤 스냅 활성화
  * - scrollInit: 마운트 시 스크롤 초기화
@@ -62,6 +67,8 @@ const ItemsScrollBar = forwardRef<HTMLDivElement, IProps>(
       rowGap = 24,
       marginT = 0,
       marginB = 0,
+      paddingT = 0,
+      paddingB = 0,
       line = 1,
       snap = false,
       scrollInit = false,
@@ -189,6 +196,8 @@ const ItemsScrollBar = forwardRef<HTMLDivElement, IProps>(
         $rowGap={rowGap}
         $marginT={marginT}
         $marginB={marginB}
+        $paddingT={paddingT}
+        $paddingB={paddingB}
         $line={line}
         $snap={snap}
         $scrollAlign={scrollAlign}

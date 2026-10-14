@@ -72,6 +72,45 @@ export const toCamelCase = (str: string) =>
 export const validLen = (val: string | unknown[], cond: boolean) =>
   cond !== false ? `${val.toString()}`.trim().length : val.length;
 
+const CHOSUNG_LIST = [
+  "ㄱ",
+  "ㄲ",
+  "ㄴ",
+  "ㄷ",
+  "ㄸ",
+  "ㄹ",
+  "ㅁ",
+  "ㅂ",
+  "ㅃ",
+  "ㅅ",
+  "ㅆ",
+  "ㅇ",
+  "ㅈ",
+  "ㅉ",
+  "ㅊ",
+  "ㅋ",
+  "ㅌ",
+  "ㅍ",
+  "ㅎ",
+];
+
+// 초성 검색 정규식 생성 (예: "ㅎㄱ", "한ㄱ" → "한글" 매칭)
+// 초성 글자는 해당 초성으로 시작하는 완성형 음절 범위(588자)까지 함께 매칭
+export const getHangulSearchRegex = (query: string) => {
+  const pattern = Array.from(query)
+    .map((char) => {
+      const choIdx = CHOSUNG_LIST.indexOf(char);
+      if (choIdx === -1) return char.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      const start = (0xac00 + choIdx * 588).toString(16);
+      const end = (0xac00 + choIdx * 588 + 587).toString(16);
+      return `[${char}\\u${start}-\\u${end}]`;
+    })
+    .join("");
+
+  return new RegExp(pattern, "i");
+};
+
 // ============================================
 // 숫자 처리
 // ============================================

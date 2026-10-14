@@ -44,16 +44,38 @@ components/
         │   ├── lists/          # 다양한 리스트 레이아웃
         │   │   ├── MainVisualBnrList/  # 메인 비주얼 배너 슬라이드
         │   │   ├── CardBannerSwiperType/ # 카드형 배너 스와이퍼 (모바일 creative 효과 / PC 그리드+네비게이션)
-        │   │   └── SelectedOptionList/  # 선택한 옵션의 옵션명/추가금/수량/총 금액 영역
+        │   │   ├── SelectedOptionList/  # 선택한 옵션의 옵션명/추가금/수량/총 금액 영역
+        │   │   ├── LnbCategoryPanel/    # LNB 2단 패널 (좌측 1depth 고정 / 우측 2depth 스크롤, 부모 높이를 채움)
+        │   │   └── LnbCategorySection/  # LNB 우측 카테고리 섹션 (전체보기 헤더 + 2depth 목록 + 테마전문관)
         │   ├── menus/          # 네비게이션 메뉴
-        │   │   └── QuickMenuBar/       # 퀵 메뉴 바 스와이퍼
+        │   │   ├── QuickMenuBar/       # 퀵 메뉴 바 스와이퍼
+        │   │   ├── TabsTitleBtnType/   # 헤더 타이틀 자리의 텍스트 버튼형 탭 (카테고리/브랜드)
+        │   │   └── LnbHeader/          # LNB·브랜드 페이지 공통 헤더 (탭 + 검색/장바구니)
         │   ├── buttons/        # Projects 전용 링크/필터 버튼들
-        │   │   └── QuickMenuBtn/       # 퀵 메뉴 개별 버튼
+        │   │   ├── QuickMenuBtn/       # 퀵 메뉴 개별 버튼
+        │   │   ├── LikeBtn/            # 찜(하트) 토글 버튼
+        │   │   └── SortingBtn/         # 현재 정렬명 + 화살표 버튼
         │   ├── cards/          # 프로젝트 개별 카드 (예정)
         │   ├── filters/        # 필터 관련 컴포넌트 (예정)
         │   ├── items/          # 개별 아이템 컴포넌트
-        │   │   └── CardTypeBannerItem/ # 이미지/영상을 보여주는 카드·리스트형 배너 아이템 (type="card" | "listBnn")
-        │   └── modals/         # Projects 전용 모달 (예정)
+        │   │   ├── CardTypeBannerItem/ # 이미지/영상을 보여주는 카드·리스트형 배너 아이템 (type="card" | "listBnn")
+        │   │   ├── LnbNewServiceItem/  # LNB 상단 추천 서비스 (원형 썸네일 + 뉴 뱃지)
+        │   │   ├── LnbDepth1Item/      # LNB 좌측 1depth 항목 (활성/뉴 뱃지)
+        │   │   ├── LnbDepth2Item/      # LNB 우측 2depth 항목 (강조/뱃지 문구)
+        │   │   ├── LnbNewThemeItem/    # LNB 테마전문관 항목
+        │   │   ├── MyHeartBrandItem/   # 브랜드 목록 행 (썸네일 + 국문/영문명 + 태그 + 하트)
+        │   │   └── RecoBannerItem/     # 라이징 브랜드 배너 (이미지 + 타이틀 + 하트)
+        │   ├── controls/       # 입력/조작 컨트롤
+        │   │   └── SearchInput/        # 지우기·검색 버튼이 붙은 검색창
+        │   ├── filters/        # 필터 관련 컴포넌트
+        │   │   └── SortingBar/         # 체크박스 필터 + 정렬 버튼 바
+        │   ├── texts/          # (위) + ContTitle/ 컨텐츠 영역 타이틀
+        │   ├── misc/           # EmptyBox/ 빈 결과 안내, DesignerSkeleton/ 브랜드 목록 스켈레톤
+        │   ├── modals/         # Projects 전용 모달
+        │   │   └── SortingModal/       # 정렬 바텀시트 (휴대폰 프레임 안에 깔림)
+        │   └── templates/      # 여러 컴포넌트를 조합한 페이지 단위 데모
+        │       ├── LnbTemplate/        # 모바일 카테고리 LNB 페이지 (2depth 스크롤 ↔ 1depth 활성 동기화)
+        │       └── DesignerTemplate/   # 모바일 브랜드 찾기 페이지 (LNB 브랜드 탭, 초성 검색)
         ├── index.tsx
         └── style.ts
 ```

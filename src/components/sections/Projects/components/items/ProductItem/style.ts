@@ -67,7 +67,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
     background: ${({ theme }) => theme.colors.gray200};
   }
 
-  .btn-like {
+  .like-pick {
     position: absolute;
     top: 6px;
     right: 6px;
@@ -82,14 +82,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
     }
 
     svg path {
-      stroke: #fff;
       stroke-width: 1.8;
-      transition: fill 0.15s ease;
-    }
-
-    &.liked svg path {
-      stroke: ${({ theme }) => theme.colors.primary};
-      fill: ${({ theme }) => theme.colors.primary};
     }
   }
 
@@ -140,7 +133,7 @@ export const Card = styled.div<{ $clickable: boolean }>`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    .btn-like {
+    .like-pick {
       top: ${mixin.pxToVw("6")};
       right: ${mixin.pxToVw("6")};
       width: ${mixin.pxToVw("32")};
