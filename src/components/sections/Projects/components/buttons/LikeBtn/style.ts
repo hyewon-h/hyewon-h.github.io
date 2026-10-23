@@ -17,11 +17,12 @@ const heartPop = keyframes`
 
 // 작아진 시점(30%)에 선 → 채움으로 전환
 const heartFill = keyframes`
-  0%, 30% { fill: transparent; stroke: ${HEART_COLOR}; }
+  0%, 30% { fill: transparent; stroke: var(--heart-color); }
   31%, 100% { fill: ${HEART_ACTIVE_COLOR}; stroke: ${HEART_ACTIVE_COLOR}; }
 `;
 
 export const LikeBtn = styled(Button)`
+  --heart-color: ${HEART_COLOR};
   ${mixin.flex({ display: "inline-flex", align: "center", justify: "center" })};
   overflow: hidden;
 
@@ -30,11 +31,17 @@ export const LikeBtn = styled(Button)`
     height: 18px;
 
     path {
-      stroke: ${HEART_COLOR};
+      stroke: var(--heart-color);
       transition:
         fill 0.15s ease,
         stroke 0.15s ease;
     }
+  }
+
+  &.heartColor-bgBlack {
+    --heart-color: #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
   }
 
   &.active svg path {

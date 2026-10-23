@@ -53,12 +53,15 @@ components/
         │   │   └── LnbHeader/          # LNB·브랜드 페이지 공통 헤더 (탭 + 검색/장바구니)
         │   ├── buttons/        # Projects 전용 링크/필터 버튼들
         │   │   ├── QuickMenuBtn/       # 퀵 메뉴 개별 버튼
-        │   │   ├── LikeBtn/            # 찜(하트) 토글 버튼
+        │   │   ├── LikeBtn/            # 찜(하트) 토글 버튼 (heartColor="bgBlack": 이미지 위 원형 배경)
         │   │   └── SortingBtn/         # 현재 정렬명 + 화살표 버튼
         │   ├── cards/          # 프로젝트 개별 카드 (예정)
         │   ├── filters/        # 필터 관련 컴포넌트 (예정)
         │   ├── items/          # 개별 아이템 컴포넌트
         │   │   ├── CardTypeBannerItem/ # 이미지/영상을 보여주는 카드·리스트형 배너 아이템 (type="card" | "listBnn")
+        │   │   ├── BrandRoundTabItem/  # 원형 이미지 + 브랜드명 탭 (선택 시 하단 바)
+        │   │   ├── BrandCardItem/      # 브랜드 소개 카드 (이미지 + 소개 3줄 + 키워드 + 하트)
+        │   │   ├── PriceBannerItem/    # 가격을 얹은 상품 썸네일 (단독 뱃지)
         │   │   ├── LnbNewServiceItem/  # LNB 상단 추천 서비스 (원형 썸네일 + 뉴 뱃지)
         │   │   ├── LnbDepth1Item/      # LNB 좌측 1depth 항목 (활성/뉴 뱃지)
         │   │   ├── LnbDepth2Item/      # LNB 우측 2depth 항목 (강조/뱃지 문구)
@@ -75,7 +78,8 @@ components/
         │   │   └── SortingModal/       # 정렬 바텀시트 (휴대폰 프레임 안에 깔림)
         │   └── templates/      # 여러 컴포넌트를 조합한 페이지 단위 데모
         │       ├── LnbTemplate/        # 모바일 카테고리 LNB 페이지 (2depth 스크롤 ↔ 1depth 활성 동기화)
-        │       └── DesignerTemplate/   # 모바일 브랜드 찾기 페이지 (LNB 브랜드 탭, 초성 검색)
+        │       ├── DesignerTemplate/   # 모바일 브랜드 찾기 페이지 (LNB 브랜드 탭, 초성 검색)
+        │       └── SpecialtyTemplate/  # 모바일 디자이너 브랜드관 페이지 (브랜드 탭 축약형 스티키)
         ├── index.tsx
         └── style.ts
 ```

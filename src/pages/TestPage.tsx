@@ -44,8 +44,10 @@ import SelectedOptionList, {
 } from "@/components/sections/Projects/components/lists/SelectedOptionList";
 import LnbTemplate from "@/components/sections/Projects/components/templates/LnbTemplate";
 import DesignerTemplate from "@/components/sections/Projects/components/templates/DesignerTemplate";
+import SpecialtyTemplate from "@/components/sections/Projects/components/templates/SpecialtyTemplate";
 import { type LnbTab } from "@/components/sections/Projects/components/menus/LnbHeader";
 import { lnbBrand, lnbCategories, lnbServices } from "@/data/lnb";
+import { specialtyData } from "@/data/specialty";
 import { showToast } from "@/components/common/Toast";
 import { isDesktop } from "react-device-detect";
 
@@ -760,6 +762,21 @@ const TestPage = () => {
           바뀌고, 1depth를 누르면 해당 섹션으로 이동 · 브랜드: 초성 검색(예:
           ㄴㅂ), 마이하트 필터, 정렬 바텀시트 · 헤더 탭으로 전환 · 높이는 부모가
           정해줘야 해서 375x667 프레임 안에 넣음
+        </p>
+      </TestSection>
+      <TestSection>
+        <h2>SpecialtyTemplate (모바일 디자이너 브랜드관 · 브랜드 탭 스티키)</h2>
+        <MobileFrame>
+          <SpecialtyTemplate
+            {...specialtyData}
+            onClickItem={(value) => showToast(`${value} 클릭`)}
+          />
+        </MobileFrame>
+        <p style={{ marginTop: 12, fontSize: 14, color: "#666" }}>
+          브랜드 탭 텍스트가 내비 아래에 닿으면 이미지 없는 축약형으로 고정되고,
+          인터뷰 영역(없는 브랜드는 하이라이트 영역)이 지나가면 해제 · 고정
+          상태에서 탭을 누르면 하이라이트 영역 처음으로 이동 · 내비 NEXT/ICON에
+          따라 고정 탭 색상(white/black) 변경
         </p>
       </TestSection>
       <TestSection>

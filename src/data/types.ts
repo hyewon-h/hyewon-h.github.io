@@ -141,6 +141,70 @@ export interface ProjectLnbBrandData {
   risingBrands: ProjectRisingBrand[];
 }
 
+export interface ProjectSpecialtyNavi {
+  title: string;
+  value: string;
+  tabColorType: "white" | "black";
+}
+
+export interface ProjectSpecialtyBanner {
+  title: string;
+  subTitle?: string;
+  imgSrc: string;
+  value: string;
+}
+
+export interface ProjectSpecialtyProduct {
+  price: string;
+  imgSrc: string;
+  /** 단독 상품 */
+  exclusive?: boolean;
+  value: string;
+}
+
+export interface ProjectSpecialtyBrand {
+  brandName: string;
+  brandNameEn: string;
+  /** 원형 탭 이미지 */
+  emblemSrc: string;
+  /** 하이라이트 카드 이미지 */
+  imgSrc: string;
+  desc: string;
+  keywords: string[];
+  /** 마이하트(찜) 여부 */
+  myHeartItem: boolean;
+  products: ProjectSpecialtyProduct[];
+  /** 인터뷰 배너 (없으면 인터뷰 영역 미노출) */
+  interview?: {
+    imgSrc: string;
+    title: string;
+  };
+  value: string;
+}
+
+export interface ProjectSpecialtyImgBanner {
+  title1?: string;
+  title2?: string;
+  subTitle?: string;
+  imgSrc: string;
+  value: string;
+}
+
+/** 디자이너 브랜드관 데모 데이터 */
+export interface ProjectSpecialtyData {
+  pageTitle: string;
+  navi: ProjectSpecialtyNavi[];
+  mainBanner: {
+    title: string;
+    items: ProjectSpecialtyBanner[];
+  };
+  highlightTitle: string;
+  brands: ProjectSpecialtyBrand[];
+  imgBanners: ProjectSpecialtyImgBanner[];
+  collectionTitle: string;
+  collections: ProjectSpecialtyImgBanner[];
+}
+
 // Modal 안에 어떤 컴포넌트로 상세를 보여줄지: type으로 분기
 export type ProjectDetail =
   | {
@@ -204,6 +268,10 @@ export type ProjectDetail =
       categories: ProjectLnbCategory[];
       /** 헤더 브랜드 탭 */
       brand: ProjectLnbBrandData;
+    }
+  | {
+      type: "specialty";
+      specialty: ProjectSpecialtyData;
     };
 
 export interface Project {

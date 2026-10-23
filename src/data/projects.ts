@@ -1,5 +1,6 @@
 import { Project } from "./types";
 import { lnbBrand, lnbCategories, lnbServices } from "./lnb";
+import { specialtyData } from "./specialty";
 
 const ASSETS = `${process.env.PUBLIC_URL}/assets/images`;
 
@@ -537,6 +538,60 @@ const getHangulSearchRegex = (query) => {
       services: lnbServices,
       categories: lnbCategories,
       brand: lnbBrand,
+    },
+  },
+  {
+    id: 15,
+    title: "브랜드 탭 스티키",
+    description:
+      "탭 텍스트가 내비 아래에 닿으면 축약형으로 고정되고, 브랜드별 인터뷰 유무에 따라 고정 해제 지점이 달라지는 디자이너 브랜드관 브랜드 탭",
+    tags: ["Sticky", "rAF"],
+    thumbnailUrl: `${ASSETS}/thumbnails/specialty-mobile.svg`,
+    componentName: "SpecialtyTemplate",
+    codeSnippet: `// 브랜드 탭 스티키: 시작은 탭 텍스트 상단이 내비 하단에 닿을 때,
+// 해제는 유지 구간(인터뷰, 없으면 하이라이트 영역) 하단이 내비 하단을 지날 때
+const handleScroll = () => {
+  // 스티키 시 탭이 흐름에서 빠지므로 평상시 측정값을 기억
+  if (!wrap.classList.contains("is-sticky")) {
+    brandListHeight = wrap.offsetHeight;
+    tabTextOffset = tabText.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
+  }
+
+  const naviBottom = navi.getBoundingClientRect().bottom;
+  const stickyEnd = interview ?? highlight;
+  const reached = wrap.getBoundingClientRect().top + tabTextOffset <= naviBottom;
+  const passed = stickyEnd.getBoundingClientRect().bottom <= naviBottom;
+  const willBeSticky = reached && !passed;
+  if (willBeSticky === wrap.classList.contains("is-sticky")) return;
+
+  // 축약형(텍스트만) 전환으로 탭 폭이 바뀌므로 전환 전 간격·스크롤 위치를 먼저 확보
+  const pitchBefore = items[1].offsetLeft - items[0].offsetLeft;
+  const scrollLeftBefore = list.scrollLeft;
+  const maxBefore = list.scrollWidth - list.clientWidth;
+
+  wrap.style.height = willBeSticky ? \`\${brandListHeight}px\` : ""; // 자리 유지
+  wrap.classList.toggle("is-sticky", willBeSticky); // 리렌더 없이 클래스만 토글
+
+  // 전환 전후로 같은 탭이 보이도록 가로 스크롤 비례 보정 (끝에 있었으면 끝 유지)
+  const pitchAfter = items[1].offsetLeft - items[0].offsetLeft;
+  list.scrollLeft =
+    scrollLeftBefore >= maxBefore - 1
+      ? list.scrollWidth - list.clientWidth
+      : (scrollLeftBefore - padLeft) * (pitchAfter / pitchBefore) + padLeft;
+};
+
+// 스크롤마다 rect를 재면 리플로우가 몰리므로 프레임당 한 번으로 묶음
+const onScroll = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    handleScroll();
+    ticking = false;
+  });
+};`,
+    detail: {
+      type: "specialty",
+      specialty: specialtyData,
     },
   },
 ];

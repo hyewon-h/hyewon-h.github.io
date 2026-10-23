@@ -40,6 +40,7 @@ import Rating from "@/components/sections/Projects/components/controls/Rating";
 import QuantityStepper from "@/components/sections/Projects/components/controls/QuantityStepper";
 import LnbTemplate from "@/components/sections/Projects/components/templates/LnbTemplate";
 import DesignerTemplate from "@/components/sections/Projects/components/templates/DesignerTemplate";
+import SpecialtyTemplate from "@/components/sections/Projects/components/templates/SpecialtyTemplate";
 import { type LnbTab } from "@/components/sections/Projects/components/menus/LnbHeader";
 import GnbSearch from "@/components/common/GnbSearch";
 import TextEditor from "@/components/common/TextEditor";
@@ -553,6 +554,12 @@ const Projects = () => {
               categories={openProject.detail.categories}
               brand={openProject.detail.brand}
             />
+          )}
+
+          {openProject.detail.type === "specialty" && (
+            <S.MobileDemoFrame>
+              <SpecialtyTemplate {...openProject.detail.specialty} />
+            </S.MobileDemoFrame>
           )}
 
           <ViewCodeSection code={openProject.codeSnippet} />
