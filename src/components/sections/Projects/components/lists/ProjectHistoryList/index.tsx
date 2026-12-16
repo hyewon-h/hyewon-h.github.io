@@ -37,6 +37,7 @@ const ProjectHistoryList = ({ items, categories }: IProps) => {
                 <S.HistoryContent>
                   <S.TitleRow>
                     <S.Title>{project.title}</S.Title>
+                    {project.award && <S.Award>{project.award}</S.Award>}
                     {project.siteUrl && (
                       <S.SiteLink
                         href={project.siteUrl}
@@ -50,6 +51,19 @@ const ProjectHistoryList = ({ items, categories }: IProps) => {
                   </S.TitleRow>
 
                   <S.Summary>{project.summary}</S.Summary>
+
+                  {project.images && project.images.length > 0 && (
+                    <S.Screens>
+                      {project.images.map((image) => (
+                        <S.Screen key={image.src}>
+                          <img src={image.src} alt={image.alt} loading="lazy" />
+                          {image.caption && (
+                            <figcaption>{image.caption}</figcaption>
+                          )}
+                        </S.Screen>
+                      ))}
+                    </S.Screens>
+                  )}
 
                   <S.Section>
                     <S.SectionTitle>주요 작업</S.SectionTitle>

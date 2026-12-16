@@ -1,6 +1,54 @@
 import { WorkProject } from "./types";
 
+const HACKATHON_IMG = `${process.env.PUBLIC_URL}/assets/images/hackathon`;
+
 export const workProjects: WorkProject[] = [
+  // ─── 사내 해커톤 ─────────────────────────────────────────────────
+  {
+    id: 13,
+    title: "GIFT ARCHIVE: 상황별 선물 큐레이션",
+    category: "사내 해커톤",
+    period: "2026",
+    award: "사내 해커톤 1등",
+    summary:
+      "3인 팀(FE·BE·UI 디자인/구현)으로 참가한 사내 해커톤에서, 실제 선물 주문·검색 데이터로 상황별 선물을 골라 주는 선물하기 서비스를 기획·디자인·화면 구현해 1등 수상",
+    tasks: [
+      "서비스 기획안 작성: 선물 상황 7개 분류, 상황별 전문관·메인 구좌 구성, 사용자 플로우 설계",
+      "PC·모바일 메인, 상황별·랭킹 전문관, 바로 선물 레이어 화면 디자인",
+      "PC·모바일 화면 구현: 코치마크, 상품 이미지 슬라이드, 칩 필터 등 인터랙션 포함",
+    ],
+    achievements: [
+      "해커톤 결과물을 바탕으로 실서비스 적용 추진 중",
+      "상품 카드의 선물 아이콘에서 상품 상세를 거치지 않고 바로 선물하는 플로우로 구매 여정 단축",
+      "카테고리 → 취향 → 가격대 순으로 좁혀 보는 전문관 필터 구조 설계",
+      "검색·데이터 개발자가 추출한 데이터를 그대로 반영할 수 있도록 구좌별 화면 구조 구현",
+    ],
+    tags: ["Hackathon", "UX 기획", "UI 디자인", "UI 구현", "PC·모바일"],
+    images: [
+      {
+        src: `${HACKATHON_IMG}/gift-archive-01.jpg`,
+        alt: "선물 상황 카드를 안내하는 코치마크 화면",
+        caption: "코치마크",
+      },
+      {
+        src: `${HACKATHON_IMG}/gift-archive-02.jpg`,
+        alt: "감사·생일 등 7개 선물 상황 카드가 있는 메인 화면",
+        caption: "상황 선택",
+      },
+      {
+        src: `${HACKATHON_IMG}/gift-archive-03.jpg`,
+        alt: "카테고리·취향·가격대 칩으로 상품을 좁혀 보는 감사 선물 전문관 화면",
+        caption: "상황별 전문관",
+      },
+      {
+        src: `${HACKATHON_IMG}/gift-archive-04.jpg`,
+        alt: "AI 리뷰 요약과 옵션 선택이 있는 바로 선물 레이어 화면",
+        caption: "바로 선물 레이어",
+      },
+    ],
+  },
+
+
   // ─── 대규모 프로젝트 ─────────────────────────────────────────────
   {
     id: 1,

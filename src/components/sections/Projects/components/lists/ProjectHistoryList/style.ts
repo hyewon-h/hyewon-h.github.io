@@ -147,6 +147,7 @@ export const Period = styled.span`
 `;
 
 export const HistoryContent = styled.div`
+  min-width: 0;
   padding-left: 28px;
 
   @media ${({ theme }) => theme.media.smMax} {
@@ -186,6 +187,89 @@ export const Title = styled.h4`
 
   @media ${({ theme }) => theme.media.pc} {
     font-size: 22px;
+  }
+`;
+
+export const Award = styled.span`
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.primary};
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+
+  @media ${({ theme }) => theme.media.smMax} {
+    padding: ${mixin.pxToVw("4 10")};
+    font-size: ${mixin.pxToVw("12")};
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    font-size: 12px;
+  }
+`;
+
+export const Screens = styled.div`
+  ${mixin.flex({ align: "flex-start" })};
+  gap: 12px;
+  margin: 0 -20px 20px -48px;
+  padding: 0 20px 0 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    gap: ${mixin.pxToVw("10")};
+    margin: ${mixin.pxToVw("0 -20 20 -48")};
+    padding: ${mixin.pxToVw("0 20 0 48")};
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    gap: 16px;
+    margin: 0 0 24px;
+    padding: 0;
+    overflow: visible;
+  }
+`;
+
+export const Screen = styled.figure`
+  flex: 0 0 140px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 480 / 1038;
+    border: 1px solid ${({ theme }) => theme.colors.gray200};
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: ${({ theme }) => theme.colors.gray600};
+  }
+
+  @media ${({ theme }) => theme.media.smMax} {
+    flex-basis: ${mixin.pxToVw("130")};
+
+    img {
+      border-radius: ${mixin.pxToVw("10")};
+    }
+
+    figcaption {
+      margin-top: ${mixin.pxToVw("8")};
+      font-size: ${mixin.pxToVw("12")};
+    }
+  }
+
+  @media ${({ theme }) => theme.media.pc} {
+    flex-basis: 160px;
   }
 `;
 

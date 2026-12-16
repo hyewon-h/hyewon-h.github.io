@@ -299,9 +299,17 @@ export interface Career {
 
 // Work Projects (회사 작업 - 텍스트 서술 전용)
 export type WorkProjectCategory =
+  | "사내 해커톤"
   | "대규모 프로젝트"
   | "주요 기능 개선"
   | "마케팅 & 광고";
+
+export interface WorkProjectImage {
+  src: string;
+  alt: string;
+  /** 이미지 아래 짧은 설명 */
+  caption?: string;
+}
 
 export interface WorkProject {
   id: number;
@@ -313,4 +321,8 @@ export interface WorkProject {
   achievements: string[];
   tags: string[];
   siteUrl?: string;
+  /** 제목 옆 수상 뱃지 (예: "1등") */
+  award?: string;
+  /** 화면 캡처 (모바일 세로 화면 기준) */
+  images?: WorkProjectImage[];
 }

@@ -49,6 +49,7 @@ import { showToast } from "@/components/common/Toast";
 import * as S from "./style";
 
 const WORK_CATEGORIES: WorkProjectCategory[] = [
+  "사내 해커톤",
   "대규모 프로젝트",
   "주요 기능 개선",
   "마케팅 & 광고",
