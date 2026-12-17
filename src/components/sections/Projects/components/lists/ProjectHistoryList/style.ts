@@ -208,34 +208,32 @@ export const Award = styled.span`
   }
 `;
 
+// 모바일: 2열(1·2 / 3·4) / 태블릿 이상: 한 줄에 나열
 export const Screens = styled.div`
-  ${mixin.flex({ align: "flex-start" })};
-  gap: 12px;
-  margin: 0 -20px 20px -48px;
-  padding: 0 20px 0 48px;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 10px;
+  max-width: 400px;
+  margin-bottom: 20px;
 
   @media ${({ theme }) => theme.media.smMax} {
-    gap: ${mixin.pxToVw("10")};
-    margin: ${mixin.pxToVw("0 -20 20 -48")};
-    padding: ${mixin.pxToVw("0 20 0 48")};
+    gap: ${mixin.pxToVw("16 10")};
+    margin-bottom: ${mixin.pxToVw("20")};
+  }
+
+  @media ${({ theme }) => theme.media.md} {
+    grid-template-columns: repeat(4, minmax(0, 160px));
+    gap: 12px;
+    max-width: none;
   }
 
   @media ${({ theme }) => theme.media.pc} {
     gap: 16px;
-    margin: 0 0 24px;
-    padding: 0;
-    overflow: visible;
+    margin-bottom: 24px;
   }
 `;
 
 export const Screen = styled.figure`
-  flex: 0 0 140px;
 
   img {
     display: block;
@@ -256,8 +254,6 @@ export const Screen = styled.figure`
   }
 
   @media ${({ theme }) => theme.media.smMax} {
-    flex-basis: ${mixin.pxToVw("130")};
-
     img {
       border-radius: ${mixin.pxToVw("10")};
     }
@@ -266,10 +262,6 @@ export const Screen = styled.figure`
       margin-top: ${mixin.pxToVw("8")};
       font-size: ${mixin.pxToVw("12")};
     }
-  }
-
-  @media ${({ theme }) => theme.media.pc} {
-    flex-basis: 160px;
   }
 `;
 
