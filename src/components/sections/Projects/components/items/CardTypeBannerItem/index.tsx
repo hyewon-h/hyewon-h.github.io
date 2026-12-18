@@ -128,6 +128,7 @@ const CardTypeBannerItem = ({
             src={videoSrc}
             {...(videoPoster !== undefined && { poster: videoPoster })}
             muted
+            playsinline
             handleComplete={(el) => {
               if (isActive) parentSwiperRef?.autoplay?.stop();
               if (el) setVideoEl(el);
