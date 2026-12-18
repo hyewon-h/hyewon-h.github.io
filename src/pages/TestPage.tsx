@@ -1046,7 +1046,7 @@ const TestPage = () => {
                   <Img src={item.imgSrc} alt={`배너 이미지 ${index + 1}`} />
                 )}
                 {item.videoSrc && (
-                  <Video src={item.videoSrc} responsive muted playsinline />
+                  <Video src={item.videoSrc} responsive muted />
                 )}
               </div>
             ))}

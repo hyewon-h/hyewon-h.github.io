@@ -380,7 +380,7 @@ const Projects = () => {
                     />
                   )}
                   {slide.videoSrc && (
-                    <Video src={slide.videoSrc} responsive muted playsinline />
+                    <Video src={slide.videoSrc} responsive muted />
                   )}
                 </div>
               ))}

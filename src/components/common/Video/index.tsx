@@ -47,7 +47,7 @@ const Video = ({
   className,
   responsive = false,
   muted = false,
-  playsinline = false,
+  playsinline = true,
   autoplay = false,
   loop = false,
   useCrossOrigin = false,
